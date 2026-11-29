@@ -4,15 +4,18 @@
 
     <DataTemplate x:Key="ViewHeaderDataTemplate" DataType="{x:Type sys:String}">
 
-        <Border BorderThickness="0 0 0 1" BorderBrush="{StaticResource PrimaryFontColorBrush}"
-                Padding="0 0 0 15" Margin="0 0 0 16">
+        <Border BorderThickness="0,0,0,1"
+                BorderBrush="{StaticResource BorderBrush}"
+                Padding="0,4,0,16"
+                Margin="0,0,0,20">
 
-            <TextBlock FontWeight="Bold"
-                       Text="{Binding }" 
-                       FontSize="28" />
+            <TextBlock FontWeight="SemiBold"
+                       FontSize="26"
+                       Foreground="{StaticResource PrimaryFontColorBrush}"
+                       Text="{Binding}" />
 
         </Border>
 
     </DataTemplate>
-    
+
 </ResourceDictionary>

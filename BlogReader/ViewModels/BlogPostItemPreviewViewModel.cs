@@ -67,20 +67,24 @@ namespace BlogReader.ViewModels
                 string primaryBtnColor = AppData.PrimaryButtonColorBrush.ToString().Replace("#FF", "#");
                 string infoColor = AppData.InformationColorBrush.ToString().Replace("#FF", "#");
                 string accentColor = AppData.PrimaryAccentBtnColorBrush.ToString().Replace("#FF", "#");
-                string backgrounHighlightColor = AppData.BackgrounHighlightColorBrush.ToString().Replace("#FF", "#");
-                string codeBackgrounColor = AppData.CodeBackgrounColorBrush.ToString().Replace("#FF", "#");
+                string backgroundHighlightColor = AppData.BackgroundHighlightColorBrush.ToString().Replace("#FF", "#");
+                string codeBackgroundColor = AppData.CodeBackgroundColorBrush.ToString().Replace("#FF", "#");
+                string textMutedColor = AppData.TextMutedBrush.ToString().Replace("#FF", "#");
+                string accentSoftColor = AppData.AccentSoftBrush.ToString().Replace("#FF", "#");
                 string secondaryDateFormatString = AppData.SecondaryDateFormatString;
 
                 string codeStylesCssFilePath = AppDomain.CurrentDomain.BaseDirectory + @"Assets\Css\preview-blog.css";
                 string codeStylesCss = File.Exists(codeStylesCssFilePath) ? File.ReadAllText(codeStylesCssFilePath) : string.Empty;
 
-                codeStylesCss = codeStylesCss.Replace(nameof(fontColor), fontColor)
-                                                .Replace(nameof(backgroundColor), backgroundColor)
-                                                .Replace(nameof(backgrounHighlightColor), backgrounHighlightColor)
-                                                .Replace(nameof(codeBackgrounColor), codeBackgrounColor)
+                codeStylesCss = codeStylesCss.Replace(nameof(backgroundHighlightColor), backgroundHighlightColor)
+                                                .Replace(nameof(codeBackgroundColor), codeBackgroundColor)
+                                                .Replace(nameof(secondaryBackgroundColor), secondaryBackgroundColor)
+                                                .Replace(nameof(accentSoftColor), accentSoftColor)
+                                                .Replace(nameof(textMutedColor), textMutedColor)
                                                 .Replace(nameof(primaryBtnColor), primaryBtnColor)
                                                 .Replace(nameof(accentColor), accentColor)
-                                                .Replace(nameof(secondaryBackgroundColor), secondaryBackgroundColor)
+                                                .Replace(nameof(backgroundColor), backgroundColor)
+                                                .Replace(nameof(fontColor), fontColor)
                                                 .Replace(nameof(infoColor), infoColor);
 
                 string css = @"<style>" + codeStylesCss + @"</style>";
@@ -91,7 +95,7 @@ namespace BlogReader.ViewModels
                     ? "<h4>"
                     : $@"<h4 class=""blog-post-info"">
                             by: <span class=""blog-post-author"">{_blogPostItem.Author} </span> 
-                            <span class=""blog-post-info-seperator"">|</span>";
+                            <span class=""blog-post-info-separator"">|</span>";
 
                 postInfoHtml += $"<span>{_blogPostItem.Date.Value.ToString(secondaryDateFormatString)}</span> </h4>";
 

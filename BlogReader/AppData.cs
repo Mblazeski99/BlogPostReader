@@ -116,8 +116,10 @@ namespace BlogReader
         public static Brush PrimaryButtonColorBrush => App.Resources[nameof(PrimaryButtonColorBrush)] as Brush;
         public static Brush PrimaryAccentBtnColorBrush => App.Resources[nameof(PrimaryAccentBtnColorBrush)] as Brush;
         public static Brush InformationColorBrush => App.Resources[nameof(InformationColorBrush)] as Brush;
-        public static Brush BackgrounHighlightColorBrush => App.Resources[nameof(BackgrounHighlightColorBrush)] as Brush;
-        public static Brush CodeBackgrounColorBrush => App.Resources[nameof(CodeBackgrounColorBrush)] as Brush;
+        public static Brush BackgroundHighlightColorBrush => App.Resources[nameof(BackgroundHighlightColorBrush)] as Brush;
+        public static Brush CodeBackgroundColorBrush => App.Resources[nameof(CodeBackgroundColorBrush)] as Brush;
+        public static Brush TextMutedBrush => App.Resources[nameof(TextMutedBrush)] as Brush;
+        public static Brush AccentSoftBrush => App.Resources[nameof(AccentSoftBrush)] as Brush;
         #endregion
 
         public static string SecondaryDateFormatString => App.Resources[nameof(SecondaryDateFormatString)].ToString();

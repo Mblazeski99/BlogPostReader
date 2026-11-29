@@ -8,7 +8,7 @@
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
         Height="180" Width="340"
-        FontFamily="Arial"
+        FontFamily="Segoe UI"
         ResizeMode="NoResize"
         FontSize="14"
         Background="{StaticResource SecondaryBackgroundColorBrush}"

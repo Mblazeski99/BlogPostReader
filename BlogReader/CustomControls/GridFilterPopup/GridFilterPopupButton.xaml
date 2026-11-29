@@ -70,14 +70,15 @@
 
         </Button>
 
-        <Popup PlacementTarget="{Binding ElementName=FilterButton}"
-               PopupAnimation="Scroll"
+        <Popup PopupAnimation="Scroll"
                x:Name="FilterPopup"
                IsOpen="False">
 
-            <Border BorderThickness="2" BorderBrush="{StaticResource BackgrounHighlightColorBrush}"
-                    Background="{StaticResource SecondaryBackgroundColorBrush}" 
-                    Padding="10">
+            <Border BorderThickness="1"
+                    BorderBrush="{StaticResource BorderStrongBrush}"
+                    Background="{StaticResource SecondaryBackgroundColorBrush}"
+                    CornerRadius="12"
+                    Padding="14">
                 
                 <Grid>
                     
@@ -110,7 +111,7 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <Border BorderThickness="0 2 0 0" BorderBrush="{StaticResource BackgrounHighlightColorBrush}">
+                        <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource BorderBrush}">
                             
                             <ComboBox ItemsSource="{Binding Converter={StaticResource EnumToItemSourceConverter}, ConverterParameter={x:Type gridfilterpopup:GridFilterConditionType}}"
                                       SelectedValue="{x:Static gridfilterpopup:GridFilterConditionType.AND}"
@@ -137,7 +138,8 @@
                     <Grid Grid.Row="3" Margin="0 10 0 0">
 
                         <Button Click="FilterButton_Click"
-                                HorizontalAlignment="Left" 
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                HorizontalAlignment="Left"
                                 Content="Filter" />
                         
                         <Button Style="{StaticResource TertiaryButtonStyle}"

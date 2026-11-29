@@ -3,41 +3,71 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!--#region Colors -->
-    <sys:String x:Key="PrimaryBackgroundColorHexString">#212121</sys:String>
-    <Color x:Key="PrimaryBackgroundColor">#212121</Color>
+    <sys:String x:Key="PrimaryBackgroundColorHexString">#12141C</sys:String>
+    <Color x:Key="PrimaryBackgroundColor">#12141C</Color>
     <SolidColorBrush x:Key="PrimaryBackgroundColorBrush" Color="{StaticResource PrimaryBackgroundColor}" />
 
-    <Color x:Key="SecondaryBackgrounColor">#303030</Color>
-    <SolidColorBrush x:Key="SecondaryBackgroundColorBrush" Color="{StaticResource SecondaryBackgrounColor}" />
+    <Color x:Key="SecondaryBackgroundColor">#1A1E29</Color>
+    <SolidColorBrush x:Key="SecondaryBackgroundColorBrush" Color="{StaticResource SecondaryBackgroundColor}" />
 
-    <Color x:Key="BackgrounHighlightColor">#555555</Color>
-    <SolidColorBrush x:Key="BackgrounHighlightColorBrush" Color="{StaticResource BackgrounHighlightColor}" />
+    <Color x:Key="SidebarColor">#0C0E15</Color>
+    <SolidColorBrush x:Key="SidebarBrush" Color="{StaticResource SidebarColor}" />
 
-    <Color x:Key="CodeBackgrounColor">#000</Color>
-    <SolidColorBrush x:Key="CodeBackgrounColorBrush" Color="{StaticResource CodeBackgrounColor}" />
+    <Color x:Key="SurfaceRaisedColor">#232838</Color>
+    <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="{StaticResource SurfaceRaisedColor}" />
 
-    <Color x:Key="PrimaryFontColor">#ededed</Color>
+    <Color x:Key="BorderColor">#2C3346</Color>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+
+    <Color x:Key="BorderStrongColor">#3D4660</Color>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}" />
+
+    <Color x:Key="BackgroundHighlightColor">#243156</Color>
+    <SolidColorBrush x:Key="BackgroundHighlightColorBrush" Color="{StaticResource BackgroundHighlightColor}" />
+
+    <Color x:Key="CodeBackgroundColor">#161A24</Color>
+    <SolidColorBrush x:Key="CodeBackgroundColorBrush" Color="{StaticResource CodeBackgroundColor}" />
+
+    <Color x:Key="PrimaryFontColor">#F4F6FB</Color>
     <SolidColorBrush x:Key="PrimaryFontColorBrush" Color="{StaticResource PrimaryFontColor}" />
 
-    <Color x:Key="PrimaryBtnColor">#2e6ded</Color>
+    <Color x:Key="TextSecondaryColor">#A7B0C2</Color>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+
+    <Color x:Key="TextMutedColor">#7C869C</Color>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}" />
+
+    <Color x:Key="PrimaryBtnColor">#7B93FF</Color>
     <SolidColorBrush x:Key="PrimaryButtonColorBrush" Color="{StaticResource PrimaryBtnColor}" />
 
-    <Color x:Key="PrimaryBtnHoverColor">#144e80</Color>
+    <Color x:Key="PrimaryBtnHoverColor">#95A8FF</Color>
     <SolidColorBrush x:Key="PrimaryBtnHoverColorBrush" Color="{StaticResource PrimaryBtnHoverColor}" />
 
-    <Color x:Key="PrimaryAccentBtnColor">#00b0ff</Color>
+    <Color x:Key="PrimaryAccentBtnColor">#7B93FF</Color>
     <SolidColorBrush x:Key="PrimaryAccentBtnColorBrush" Color="{StaticResource PrimaryAccentBtnColor}" />
 
-    <Color x:Key="SuccessColor">#11ad45</Color>
+    <Color x:Key="AccentPressedColor">#627AEE</Color>
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}" />
+
+    <Color x:Key="AccentSoftColor">#243156</Color>
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="{StaticResource AccentSoftColor}" />
+
+    <Color x:Key="ScrollThumbColor">#3C455C</Color>
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="{StaticResource ScrollThumbColor}" />
+
+    <Color x:Key="ScrollThumbHoverColor">#5A6580</Color>
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="{StaticResource ScrollThumbHoverColor}" />
+
+    <Color x:Key="SuccessColor">#3CBF7A</Color>
     <SolidColorBrush x:Key="SuccessColorBrush" Color="{StaticResource SuccessColor}" />
 
-    <Color x:Key="InformationColor">#147ec9</Color>
+    <Color x:Key="InformationColor">#8EA4E8</Color>
     <SolidColorBrush x:Key="InformationColorBrush" Color="{StaticResource InformationColor}" />
 
-    <Color x:Key="WarningColor">#e6c00a</Color>
+    <Color x:Key="WarningColor">#E6C07A</Color>
     <SolidColorBrush x:Key="WarningColorBrush" Color="{StaticResource WarningColor}" />
 
-    <Color x:Key="ErrorColor">#d80143</Color>
+    <Color x:Key="ErrorColor">#F07178</Color>
     <SolidColorBrush x:Key="ErrorColorBrush" Color="{StaticResource ErrorColor}" />
     <!--#endregion-->
 
@@ -46,5 +76,5 @@
     <sys:String x:Key="Hidden">hidden</sys:String>
     <sys:String x:Key="PrimaryDateFormatString">dd-MMM-yyyy: hh:mm tt</sys:String>
     <sys:String x:Key="SecondaryDateFormatString">MMMM dd, yyyy</sys:String>
-    
+
 </ResourceDictionary>

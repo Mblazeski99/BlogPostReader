@@ -21,6 +21,7 @@
         <StackPanel Orientation="Horizontal" Grid.Row="1">
 
             <Button Command="{Binding AddNewContentModelCommand}"
+                    Style="{StaticResource PrimaryButtonStyle}"
                     Content="Add New Content Model"
                     HorizontalAlignment="Left" />
 
@@ -39,9 +40,11 @@
 
             <Border Visibility="{Binding SelectedContentModel, Converter={StaticResource IsValueNullToVisibilityConverter}}"
                     Background="{StaticResource SecondaryBackgroundColorBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
                     VerticalAlignment="Top"
-                    Margin="0 0 20 0"
-                    CornerRadius="10"
+                    Margin="0,0,20,0"
+                    CornerRadius="12"
                     Padding="20"
                     Width="510">
 
@@ -54,7 +57,7 @@
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
-                        <Border BorderThickness="0 0 0 2" BorderBrush="Gray"
+                        <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource BorderBrush}"
                                 Padding="0 0 0 16">
 
                             <StackPanel>
@@ -146,7 +149,8 @@
                                     Margin="0 16 0 0"
                                     Grid.Row="1">
 
-                            <Button Command="{Binding InsertOrUpdateContentModelCommand}" 
+                            <Button Command="{Binding InsertOrUpdateContentModelCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}"
                                     Content="Save" />
 
                             <Button Command="{Binding CancelNewContentModelCommand}"

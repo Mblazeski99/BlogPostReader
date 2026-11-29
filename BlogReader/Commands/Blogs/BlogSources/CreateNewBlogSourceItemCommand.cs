@@ -17,7 +17,7 @@ namespace BlogReader.Commands.Blogs.BlogSources
         {
             try
             {
-                _viewModel.SourceImg = _viewModel.DefualtSourceImg;
+                _viewModel.SourceImg = _viewModel.DefaultSourceImg;
 
                 _viewModel.SelectedSourceItem = new BlogPostItemSource()
                 {

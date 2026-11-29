@@ -26,7 +26,7 @@ namespace BlogReader.ViewModels
         private BitmapImage _sourceImg;
         private Dictionary<string, string> _dataPropertyErrors;
 
-        public readonly BitmapImage DefualtSourceImg = new BitmapImage(new Uri(@"\Assets\DefaultSourceImage.png", UriKind.Relative));
+        public readonly BitmapImage DefaultSourceImg = new BitmapImage(new Uri(@"\Assets\DefaultSourceImage.png", UriKind.Relative));
 
         public BitmapImage SourceImg
         {

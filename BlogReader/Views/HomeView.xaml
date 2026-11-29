@@ -79,8 +79,7 @@
                     <ListView.ItemContainerStyle>
                         <Style TargetType="ListViewItem" BasedOn="{StaticResource NoHoverListViewItemStyle}">
 
-                            <Setter Property="MinHeight" Value="320" />
-                            <Setter Property="Margin" Value="0 0 0 20" />
+                            <Setter Property="Margin" Value="0,0,8,14" />
                             <Setter Property="BorderThickness" Value="0" />
                             <Setter Property="Cursor" Value="Hand" />
 
@@ -90,7 +89,11 @@
                     <ListView.ItemTemplate>
                         <DataTemplate>
 
-                            <Border BorderThickness="0 0 0 2" BorderBrush="{StaticResource SecondaryBackgroundColorBrush}">
+                            <Border Background="{StaticResource SecondaryBackgroundColorBrush}"
+                                    BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    Padding="18,16">
 
                                 <interactivity:Interaction.Triggers>
                                     <interactivity:EventTrigger EventName="PreviewMouseLeftButtonUp">
@@ -120,17 +123,19 @@
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
 
-                                    <Border Background="{StaticResource PrimaryButtonColorBrush}"
+                                    <Border Background="{StaticResource AccentSoftBrush}"
                                             ToolTip="{Binding SourceName}"
                                             ToolTipService.Placement="Top"
                                             HorizontalAlignment="Left"
-                                            Padding="10 5"
+                                            Padding="10,4"
+                                            CornerRadius="8"
                                             MaxWidth="270">
 
                                         <TextBlock Text="{Binding SourceName}"
-                                                   FontWeight="DemiBold"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="12"
                                                    TextAlignment="Left"
-                                                   Foreground="#fff" />
+                                                   Foreground="{StaticResource PrimaryButtonColorBrush}" />
 
                                     </Border>
 
@@ -142,9 +147,10 @@
                                                 <Setter Property="Grid.Row" Value="1" />
                                                 <Setter Property="Grid.ColumnSpan" Value="2" />
                                                 <Setter Property="TextAlignment" Value="Left" />
-                                                <Setter Property="FontWeight" Value="Bold" />
+                                                <Setter Property="FontWeight" Value="SemiBold" />
                                                 <Setter Property="TextWrapping" Value="Wrap" />
-                                                <Setter Property="FontSize" Value="24" />
+                                                <Setter Property="FontSize" Value="22" />
+                                                <Setter Property="LineHeight" Value="30" />
 
                                                 <Style.Triggers>
                                                     <Trigger Property="IsMouseOver" Value="True">
@@ -188,7 +194,9 @@
 
                                         <TextBlock Text="{Binding Summary}"
                                                    TextWrapping="Wrap"
-                                                   Margin="0 0 10 0" />
+                                                   LineHeight="24"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   Margin="0,0,10,0" />
                         
                                     </Grid>
 
@@ -205,11 +213,14 @@
 
                                         </TextBlock>
 
-                                        <fontAwesome:ImageAwesome Foreground="{StaticResource PrimaryFontColorBrush}"
+                                        <fontAwesome:ImageAwesome Foreground="{StaticResource TextMutedBrush}"
                                                                   Icon="ClockOutline"
-                                                                  Width="20" />
+                                                                  Width="14"
+                                                                  Height="14" />
 
-                                        <TextBlock Margin="10 0 0 0" Text="{Binding Date, Mode=OneWay, StringFormat={StaticResource SecondaryDateFormatString}}" />
+                                        <TextBlock Margin="8,0,0,0"
+                                                   Foreground="{StaticResource TextMutedBrush}"
+                                                   Text="{Binding Date, Mode=OneWay, StringFormat={StaticResource SecondaryDateFormatString}}" />
 
                                     </StackPanel>
 
@@ -232,15 +243,16 @@
                     </Grid.ColumnDefinitions>
                     
                     <Button Command="{Binding IncreaseNumberOfItemsShownCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
                             Visibility="{Binding ShowMoreItemsButtonVisibility}"
                             IsEnabled="{Binding EnableInput}"
                             HorizontalAlignment="Center"
                             Grid.ColumnSpan="2"
                             Content="Show More"
-                            Width="120" />
+                            MinWidth="140" />
 
                     <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
-                               Foreground="{StaticResource InformationColorBrush}"
+                               Foreground="{StaticResource TextMutedBrush}"
                                Margin="0 0 20 0"
                                Grid.Column="1">
 

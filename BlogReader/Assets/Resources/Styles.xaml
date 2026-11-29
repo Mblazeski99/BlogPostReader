@@ -4,12 +4,15 @@
 
     <!--#region Window -->
     <Style x:Key="WindowViewStyle" TargetType="Window">
-        
-        <Setter Property="FontFamily" Value="Arial" />
-        <Setter Property="FontSize" Value="18" />
-        <Setter Property="FontWeight" Value="Medium" />
+
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="Background" Value="{StaticResource PrimaryBackgroundColorBrush}" />
         <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
 
     </Style>
 
@@ -19,30 +22,45 @@
     <!--#region TextBlock -->
     <Style x:Key="DataPropertyErrorTextBlock" TargetType="TextBlock">
 
-        <Setter Property="FontFamily" Value="Arial" />
         <Setter Property="Foreground" Value="{StaticResource ErrorColorBrush}" />
-        <Setter Property="FontWeight" Value="Heavy" />
         <Setter Property="FontSize" Value="12" />
+        <Setter Property="Margin" Value="2,4,0,0" />
+        <Setter Property="TextWrapping" Value="Wrap" />
 
     </Style>
+
+    <Style x:Key="FieldLabel" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Margin" Value="2,0,0,8" />
+    </Style>
+
+    <Style x:Key="HintText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="LineHeight" Value="18" />
+    </Style>
     <!--#endregion-->
-    
+
     <!--#region TextBox -->
     <Style x:Key="TextBoxStyle" TargetType="TextBox">
 
-        <Setter Property="FontFamily" Value="Arial" />
-        <Setter Property="Height" Value="40" />
+        <Setter Property="MinHeight" Value="42" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Padding" Value="5 0" />
-        <Setter Property="BorderThickness" Value="2" />
-        <Setter Property="BorderBrush" Value="{StaticResource PrimaryFontColorBrush}" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
         <Setter Property="Template" Value="{StaticResource TextBoxControlTemplate}" />
         <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
-        <Setter Property="Background" Value="{StaticResource SecondaryBackgroundColorBrush}" />
+        <Setter Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
+        <Setter Property="CaretBrush" Value="{StaticResource PrimaryFontColorBrush}" />
+        <Setter Property="SelectionBrush" Value="{StaticResource PrimaryButtonColorBrush}" />
+        <Setter Property="FontSize" Value="14" />
 
         <Style.Resources>
             <Style TargetType="Border">
-                <Setter Property="CornerRadius" Value="2" />
+                <Setter Property="CornerRadius" Value="10" />
             </Style>
         </Style.Resources>
 
@@ -53,41 +71,65 @@
 
     <!--#region Label -->
     <Style x:Key="LabelStyle" TargetType="{x:Type Label}">
-        <Setter Property="Foreground" Value="{StaticResource PrimaryAccentBtnColorBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="0" />
     </Style>
 
     <Style TargetType="{x:Type Label}" BasedOn="{StaticResource LabelStyle}" />
     <!--#endregion-->
-    
+
     <!--#region Button -->
     <Style x:Key="ButtonStyle" TargetType="Button">
 
-        <Setter Property="Padding" Value="10 5" />
-        <Setter Property="Height" Value="40" />
-        <Setter Property="FontSize" Value="18" />
+        <Setter Property="Padding" Value="16,10" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="FontFamily" Value="Arial" />
-        <Setter Property="FontWeight" Value="DemiBold" />
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Template" Value="{StaticResource ButtonControlTemplate}" />
         <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#2C3348" />
+                <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="#1A1F2E" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.45" />
+            </Trigger>
+        </Style.Triggers>
 
         <Style.Resources>
             <Style TargetType="Border">
-                <Setter Property="CornerRadius" Value="2" />
+                <Setter Property="CornerRadius" Value="10" />
             </Style>
         </Style.Resources>
 
     </Style>
-    
+
     <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
 
         <Setter Property="Background" Value="{StaticResource PrimaryButtonColorBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource PrimaryButtonColorBrush}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="SemiBold" />
 
         <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="true">
+            <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{StaticResource PrimaryBtnHoverColorBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource PrimaryBtnHoverColorBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{StaticResource AccentPressedBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AccentPressedBrush}" />
             </Trigger>
         </Style.Triggers>
 
@@ -96,129 +138,131 @@
     <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
 
         <Setter Property="Foreground" Value="{StaticResource PrimaryButtonColorBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource PrimaryButtonColorBrush}" />
-        <Setter Property="BorderThickness" Value="2" />
-        <Setter Property="Height" Value="34" />
-        <Setter Property="MinWidth" Value="160" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="MinHeight" Value="40" />
 
         <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="true">
-
-                <Setter Property="Background" Value="{StaticResource PrimaryButtonColorBrush}" />
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource AccentSoftBrush}" />
                 <Setter Property="BorderBrush" Value="{StaticResource PrimaryButtonColorBrush}" />
-                <Setter Property="Foreground" Value="{StaticResource SecondaryBackgroundColorBrush}" />
-
+                <Setter Property="Foreground" Value="{StaticResource PrimaryBtnHoverColorBrush}" />
             </Trigger>
         </Style.Triggers>
-
-        <Style.Resources>
-            <Style TargetType="Border">
-                <Setter Property="CornerRadius" Value="17" />
-            </Style>
-        </Style.Resources>
 
     </Style>
 
     <Style x:Key="TertiaryButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
 
-        <Setter Property="BorderBrush" Value="{StaticResource PrimaryButtonColorBrush}" />
-        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
 
         <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="true">
-                <Setter Property="BorderBrush" Value="{StaticResource PrimaryBtnHoverColorBrush}" />
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
             </Trigger>
         </Style.Triggers>
 
     </Style>
 
-    <Style x:Key="IconButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+    <Style x:Key="IconButtonStyle" TargetType="Button" BasedOn="{StaticResource TertiaryButtonStyle}">
 
         <Setter Property="MinWidth" Value="36" />
         <Setter Property="Width" Value="36" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Height" Value="36" />
         <Setter Property="Padding" Value="0" />
-        <Setter Property="BorderThickness" Value="0" />
 
     </Style>
 
     <Style x:Key="DataGridColumnPrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="Height" Value="30" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="12,6" />
     </Style>
 
     <Style x:Key="DataGridColumnSecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="Height" Value="30" />
-        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="12,6" />
     </Style>
 
     <Style x:Key="DataGridColumnTertiaryButtonStyle" TargetType="Button" BasedOn="{StaticResource TertiaryButtonStyle}">
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="Height" Value="30" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="12,6" />
     </Style>
 
-    <Style TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}" />
+    <Style TargetType="Button" BasedOn="{StaticResource ButtonStyle}" />
     <!--#endregion-->
-    
+
     <!--#region ToggleButton -->
     <Style x:Key="ToggleButtonStyle" TargetType="{x:Type ToggleButton}">
 
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="FontFamily" Value="Arial" />
-        <Setter Property="FontWeight" Value="DemiBold" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Template" Value="{StaticResource ToggleButtonControlTemplate}" />
-        
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+
     </Style>
-    
+
     <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource ToggleButtonStyle}" />
     <!--#endregion-->
-    
+
     <!--#region ComboBox -->
     <Style x:Key="ComboBoxStyle" TargetType="{x:Type ComboBox}">
 
-        <Setter Property="SnapsToDevicePixels" Value="true" />
-        <Setter Property="OverridesDefaultStyle" Value="true" />
-        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
-        <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
+        <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="MinWidth" Value="120" />
-        <Setter Property="MinHeight" Value="20" />
-        <Setter Property="FontFamily" Value="Arial" />
-        <Setter Property="FontWeight" Value="DemiBold" />
+        <Setter Property="Height" Value="42" />
+        <Setter Property="MinHeight" Value="42" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
+        <Setter Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
         <Setter Property="Template" Value="{StaticResource ComboBoxControlTemplate}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
 
     </Style>
 
     <Style TargetType="{x:Type ComboBoxItem}">
 
-        <Setter Property="SnapsToDevicePixels" Value="true" />
-        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="Template" Value="{StaticResource ComboBoxItemControlTemplate}" />
         <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
-        <Setter Property="Background" Value="{StaticResource SecondaryBackgroundColorBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
 
         <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Foreground" Value="{StaticResource PrimaryAccentBtnColorBrush}" />
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
             </Trigger>
-
-            <Trigger Property="IsFocused" Value="True">
-                <Setter Property="Background" Value="{StaticResource PrimaryBackgroundColorBrush}" />
-            </Trigger>
-
             <Trigger Property="IsSelected" Value="True">
-                <Setter Property="Background" Value="{StaticResource PrimaryBackgroundColorBrush}" />
+                <Setter Property="Background" Value="{StaticResource AccentSoftBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PrimaryButtonColorBrush}" />
             </Trigger>
         </Style.Triggers>
 
     </Style>
-    
+
     <Style TargetType="ComboBox" BasedOn="{StaticResource ComboBoxStyle}" />
     <!--#endregion-->
 
@@ -235,82 +279,96 @@
         <Setter Property="SelectionMode" Value="Single" />
         <Setter Property="HeadersVisibility" Value="Column" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BorderBrush}" />
         <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
-        <Setter Property="Background" Value="{StaticResource SecondaryBackgroundColorBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource PrimaryBackgroundColorBrush}" />
-        <Setter Property="FontWeight" Value="DemiBold" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="RowBackground" Value="{StaticResource SecondaryBackgroundColorBrush}" />
+        <Setter Property="AlternatingRowBackground" Value="#161A26" />
+        <Setter Property="FontSize" Value="13" />
         <Setter Property="ColumnHeaderStyle">
 
             <Setter.Value>
                 <Style TargetType="DataGridColumnHeader">
-                    
-                    <Setter Property="FontWeight" Value="ExtraBold" />
-                    <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
+
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                    <Setter Property="FontSize" Value="12" />
+                    <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
                     <Setter Property="Background" Value="{StaticResource SecondaryBackgroundColorBrush}" />
-                    <Setter Property="Padding" Value="5" />
-                    <Setter Property="BorderThickness" Value="0 0 2 2" />
-                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryBackgroundColorBrush}" />
+                    <Setter Property="Padding" Value="12,10" />
+                    <Setter Property="BorderThickness" Value="0,0,0,1" />
+                    <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
 
                     <Style.Triggers>
                         <Trigger Property="CanUserSort" Value="True">
                             <Setter Property="Cursor" Value="Hand" />
                         </Trigger>
-                        
                         <Trigger Property="SortDirection" Value="Ascending">
-                            <Setter Property="Background" Value="{StaticResource BackgrounHighlightColorBrush}" />
                             <Setter Property="Foreground" Value="{StaticResource PrimaryButtonColorBrush}" />
                         </Trigger>
-
                         <Trigger Property="SortDirection" Value="Descending">
-                            <Setter Property="Background" Value="{StaticResource BackgrounHighlightColorBrush}" />
                             <Setter Property="Foreground" Value="{StaticResource PrimaryButtonColorBrush}" />
                         </Trigger>
                     </Style.Triggers>
-                    
+
                 </Style>
             </Setter.Value>
-            
+
         </Setter>
 
     </Style>
 
     <Style x:Key="PrimaryDataGridRowStyle" TargetType="DataGridRow">
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Background" Value="Transparent" />
     </Style>
 
     <Style x:Key="PrimaryDataGridCellStyle" TargetType="DataGridCell">
 
-        <Setter Property="Height" Value="40" />
-        <Setter Property="FontFamily" Value="Arial" />
-        <Setter Property="Background" Value="{StaticResource SecondaryBackgroundColorBrush}" />
+        <Setter Property="MinHeight" Value="44" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
-        <Setter Property="BorderBrush" Value="Yellow" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
 
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type DataGridCell}">
-                    <Grid Background="{TemplateBinding Background}">
+                    <Border Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
                         <ContentPresenter VerticalAlignment="Center" />
-                    </Grid>
+                    </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
 
         <Style.Triggers>
-            <Trigger Property="DataGridCell.IsSelected" Value="True">
-                <Setter Property="Background" Value="{StaticResource BackgrounHighlightColorBrush}" />
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource AccentSoftBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
             </Trigger>
         </Style.Triggers>
     </Style>
 
     <Style x:Key="HyperLinkTextCellStyle" TargetType="DataGridCell" BasedOn="{StaticResource PrimaryDataGridCellStyle}">
 
-        <Setter Property="Foreground" Value="{StaticResource PrimaryBtnHoverColorBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaryButtonColorBrush}" />
+        <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Tag" Value="HyperLinkTextBlock" />
-        
+
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Foreground" Value="{StaticResource PrimaryAccentBtnColorBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PrimaryBtnHoverColorBrush}" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource AccentSoftBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PrimaryBtnHoverColorBrush}" />
             </Trigger>
         </Style.Triggers>
 
@@ -320,12 +378,12 @@
     <!--#region LoadingSpinner -->
     <Style x:Key="LoadingSpinnerStyle" TargetType="fontAwesome:ImageAwesome">
 
-        <Setter Property="Foreground" Value="{StaticResource PrimaryBtnHoverColorBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaryButtonColorBrush}" />
         <Setter Property="Spin" Value="True" />
         <Setter Property="SpinDuration" Value="1.3" />
         <Setter Property="Icon" Value="CircleOutlineNotch" />
-        <Setter Property="Height" Value="36" />
-        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="22" />
+        <Setter Property="Width" Value="22" />
 
     </Style>
     <!--#endregion-->
@@ -334,20 +392,12 @@
     <Style x:Key="CheckBoxStyle" TargetType="CheckBox">
 
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="FontSize" Value="12" />
-        <Setter Property="FontWeight" Value="DemiBold" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource PrimaryButtonColorBrush}" />
         <Setter Property="Template" Value="{StaticResource CheckBoxControlTemplate}" />
-
-        <Setter Property="LayoutTransform">
-            <Setter.Value>
-                <ScaleTransform ScaleX="1.5" ScaleY="1.5"  />
-            </Setter.Value>
-        </Setter>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
 
     </Style>
 
@@ -363,17 +413,11 @@
     <Style x:Key="RadioButtonStyle" TargetType="RadioButton">
 
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="BorderBrush" Value="{StaticResource PrimaryButtonColorBrush}" />
-
-        <Setter Property="LayoutTransform">
-            <Setter.Value>
-                <ScaleTransform ScaleX="1.5" ScaleY="1.5"  />
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
 
     </Style>
 
@@ -385,7 +429,6 @@
 
         <Setter Property="VerticalAlignment" Value="Stretch" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
-        <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="Background" Value="Transparent" />
@@ -397,27 +440,32 @@
     <Style x:Key="TabItemStyle" TargetType="{x:Type TabItem}">
 
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="FontFamily" Value="Arial" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="Foreground" Value="{StaticResource PrimaryButtonColorBrush}" />
-        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="Template" Value="{StaticResource TabItemControlTemplate}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Margin" Value="0,0,6,0" />
 
     </Style>
 
     <Style TargetType="TabItem" BasedOn="{StaticResource TabItemStyle}" />
     <!--#endregion-->
-    
+
     <!--#region ListView -->
     <Style TargetType="ListView" x:Key="ListViewStyle">
-        <Setter Property="Background" Value="{StaticResource PrimaryBackgroundColorBrush}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
     </Style>
 
     <Style TargetType="ListView" BasedOn="{StaticResource ListViewStyle}" />
 
     <Style x:Key="NoHoverListViewItemStyle" TargetType="{x:Type ListViewItem}">
         <Setter Property="Background" Value="Transparent" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Padding" Value="0" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListViewItem}">
@@ -427,124 +475,94 @@
         </Setter>
     </Style>
     <!--#endregion-->
-    
+
     <!-- #region Scrollbar -->
-    <Style x:Key="RepeatButtonTransparent" TargetType="{x:Type RepeatButton}">
-        
-        <Setter Property="OverridesDefaultStyle" Value="true" />
-        <Setter Property="Background" Value="{StaticResource SecondaryBackgroundColorBrush}" />
-        <Setter Property="Focusable" Value="false" />
-        <Setter Property="IsTabStop" Value="false" />
-        
+    <Style x:Key="ScrollThumb" TargetType="Thumb">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="IsTabStop" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type RepeatButton}">
-                    <Border Background="{TemplateBinding Background}" Height="{TemplateBinding Height}" Width="{TemplateBinding Width}" CornerRadius="10"/>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        
-    </Style>
-
-    <Style x:Key="ScrollBarThumbVertical" TargetType="{x:Type Thumb}">
-
-        <Setter Property="OverridesDefaultStyle" Value="true" />
-        <Setter Property="IsTabStop" Value="false" />
-        
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type Thumb}">
-                    
-                    <Border x:Name="rectangle" Background="{StaticResource BackgrounHighlightColorBrush}" Height="{TemplateBinding Height}" SnapsToDevicePixels="True" Width="{TemplateBinding Width}" CornerRadius="8"/>
-                    
+                <ControlTemplate TargetType="Thumb">
+                    <Border x:Name="Thumb"
+                            Background="{StaticResource ScrollThumbBrush}"
+                            CornerRadius="4"
+                            Margin="1" />
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="true">
-                            <Setter Property="Background" TargetName="rectangle" Value="{StaticResource BackgrounHighlightColorBrush}" />
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Thumb" Property="Background" Value="{StaticResource ScrollThumbHoverBrush}" />
                         </Trigger>
-                        
-                        <Trigger Property="IsDragging" Value="true">
-                            <Setter Property="Background" TargetName="rectangle" Value="{StaticResource BackgrounHighlightColorBrush}" />
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="Thumb" Property="Background" Value="{StaticResource ScrollThumbHoverBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
-                    
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        
     </Style>
 
-    <Style TargetType="{x:Type ScrollBar}">
-        
-        <Setter Property="Background" Value="{StaticResource SecondaryBackgroundColorBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource SecondaryBackgroundColorBrush}" />
-        
-        <Setter Property="Template">
-            <Setter.Value>
+    <ControlTemplate x:Key="VerticalScrollBarTemplate" TargetType="ScrollBar">
+        <Grid Width="8" Background="Transparent">
+            <Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True">
+                <Track.Thumb>
+                    <Thumb Style="{StaticResource ScrollThumb}" />
+                </Track.Thumb>
+            </Track>
+        </Grid>
+    </ControlTemplate>
 
-                <ControlTemplate TargetType="{x:Type ScrollBar}">
+    <ControlTemplate x:Key="HorizontalScrollBarTemplate" TargetType="ScrollBar">
+        <Grid Height="8" Background="Transparent">
+            <Track x:Name="PART_Track" Orientation="Horizontal">
+                <Track.Thumb>
+                    <Thumb Style="{StaticResource ScrollThumb}" />
+                </Track.Thumb>
+            </Track>
+        </Grid>
+    </ControlTemplate>
 
-                    <Grid x:Name="Bg" SnapsToDevicePixels="true">
-                        
-                        <Grid.RowDefinitions>
-                            <RowDefinition MaxHeight="{DynamicResource {x:Static SystemParameters.VerticalScrollBarButtonHeightKey}}"/>
-                            <RowDefinition Height="0.00001*"/>
-                            <RowDefinition MaxHeight="{DynamicResource {x:Static SystemParameters.VerticalScrollBarButtonHeightKey}}"/>
-                        </Grid.RowDefinitions>
-                        
-                        <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" Grid.Row="1" CornerRadius="10"/>
-                        
-                        <Track x:Name="PART_Track" IsDirectionReversed="true" IsEnabled="{TemplateBinding IsMouseOver}" Grid.Row="1">
+    <Style TargetType="ScrollBar">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Width" Value="8" />
+        <Setter Property="MinWidth" Value="8" />
+        <Setter Property="Template" Value="{StaticResource VerticalScrollBarTemplate}" />
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Width" Value="Auto" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="Height" Value="8" />
+                <Setter Property="MinHeight" Value="8" />
+                <Setter Property="Template" Value="{StaticResource HorizontalScrollBarTemplate}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
 
-                            <Track.DecreaseRepeatButton>
-                                <RepeatButton Command="{x:Static ScrollBar.PageUpCommand}" Style="{StaticResource RepeatButtonTransparent}" HorizontalAlignment="Left" Width="17"/>
-                            </Track.DecreaseRepeatButton>
-
-                            <Track.IncreaseRepeatButton>
-                                <RepeatButton Command="{x:Static ScrollBar.PageDownCommand}" Style="{StaticResource RepeatButtonTransparent}"/>
-                            </Track.IncreaseRepeatButton>
-                            
-                            <Track.Thumb>
-                                <Thumb Style="{StaticResource ScrollBarThumbVertical}" Margin="3"/>
-                            </Track.Thumb>
-                            
-                        </Track>
-                        
-                    </Grid>
-
-                </ControlTemplate>
-
-            </Setter.Value>
-        </Setter>
-        
+    <Style TargetType="ScrollViewer">
+        <Setter Property="Background" Value="Transparent" />
     </Style>
     <!--#endregion-->
 
     <!--#region ToolTip -->
     <Style TargetType="ToolTip" x:Key="ToolTipStyle">
 
-        <Setter Property="Placement" Value="Right" />
-        <Setter Property="Height" Value="40" />
-        <Setter Property="Margin" Value="20,0,0,0" />
-        <Setter Property="Background" Value="{StaticResource SecondaryBackgroundColorBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BackgrounHighlightColorBrush}" />
+        <Setter Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
-        <Setter Property="FontFamily" Value="Arial" />
-        <Setter Property="FontSize" Value="16" />
-        <Setter Property="PlacementRectangle" Value="60,0,0,0" />
-        <Setter Property="HorizontalOffset" Value="15" />
-        <Setter Property="VerticalOffset" Value="6" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="10,6" />
         <Setter Property="HasDropShadow" Value="True" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
 
     </Style>
 
     <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource ToolTipStyle}" />
     <!--#endregion-->
-    
+
     <!-- #region DatePicker/Calendar -->
     <Style x:Key="DatePickerStyle" TargetType="{x:Type DatePicker}">
         <Setter Property="Template" Value="{StaticResource DatePickerControlTemplate}" />
         <Setter Property="CalendarStyle" Value="{StaticResource DatePickerCalendarStyle}" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
+        <Setter Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
     </Style>
 
     <Style TargetType="{x:Type DatePicker}" BasedOn="{StaticResource DatePickerStyle}" />
@@ -553,41 +571,38 @@
 
         <Setter Property="Template" Value="{StaticResource DatePickerCalendarControlTemplate}" />
         <Setter Property="Background" Value="{StaticResource SecondaryBackgroundColorBrush}" />
-        <Setter Property="Width" Value="245" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
+        <Setter Property="Width" Value="260" />
 
         <Setter Property="CalendarButtonStyle">
             <Setter.Value>
-
                 <Style TargetType="{x:Type CalendarButton}">
-                    
                     <Setter Property="Template" Value="{StaticResource CalendarButtonControlTemplate}" />
-                    <Setter Property="Background" Value="{StaticResource BackgrounHighlightColorBrush}" />
+                    <Setter Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
                     <Setter Property="Width" Value="60" />
-
                 </Style>
-
             </Setter.Value>
         </Setter>
 
         <Setter Property="CalendarItemStyle">
             <Setter.Value>
-                
                 <Style TargetType="{x:Type CalendarItem}">
                     <Setter Property="Template" Value="{StaticResource CalendarItemControlTemplate}" />
                     <Setter Property="Background" Value="{StaticResource SecondaryBackgroundColorBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
                 </Style>
-                
             </Setter.Value>
         </Setter>
 
         <Setter Property="CalendarDayButtonStyle">
             <Setter.Value>
-                
                 <Style TargetType="{x:Type CalendarDayButton}">
                     <Setter Property="Template" Value="{StaticResource CalendarDayButtonControlTemplate}" />
-                    <Setter Property="FontSize" Value="16" />
+                    <Setter Property="FontSize" Value="13" />
+                    <Setter Property="Foreground" Value="{StaticResource PrimaryFontColorBrush}" />
                 </Style>
-                
             </Setter.Value>
         </Setter>
 
