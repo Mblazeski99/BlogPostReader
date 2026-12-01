@@ -35,6 +35,11 @@ namespace BlogReader.Commands.Blogs.BlogSources
                     string errorMsg = "This field is required!";
                     _viewModel.AddDataPropertyError(nameof(_viewModel.SelectedSourceItem.SourceName), errorMsg);
                 }
+                else if (_viewModel.SourceNameAlreadyExists())
+                {
+                    string errorMsg = "A source with this name already exists!";
+                    _viewModel.AddDataPropertyError(nameof(_viewModel.SelectedSourceItem.SourceName), errorMsg);
+                }
 
                 if (string.IsNullOrEmpty(_viewModel.SelectedSourceItem.SourceUrl))
                 {

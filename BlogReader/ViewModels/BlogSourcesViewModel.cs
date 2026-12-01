@@ -163,6 +163,18 @@ namespace BlogReader.ViewModels
             return _dataPropertyErrors.Any(dpi => string.IsNullOrEmpty(dpi.Value) == false);
         }
 
+        public bool SourceNameAlreadyExists()
+        {
+            if (SelectedSourceItem == null || string.IsNullOrWhiteSpace(SelectedSourceItem.SourceName))
+                return false;
+
+            string name = SelectedSourceItem.SourceName.Trim();
+
+            return _blogPostItemsSources.Any(source =>
+                source.Id != SelectedSourceItem.Id &&
+                string.Equals(source.SourceName?.Trim(), name, StringComparison.OrdinalIgnoreCase));
+        }
+
         private void LoadData()
         {
             IsItemsGridLoading = true;
@@ -181,6 +193,12 @@ namespace BlogReader.ViewModels
                 foreach (RssContentModel model in _blogPostItemsStore.GetAllRssContentModels())
                 {
                     _rssContentModels.Add(RssContentModel.CreateNewCopy(model));
+                }
+
+                foreach (BlogPostItemSource source in _blogPostItemsSources)
+                {
+                    source.ContentModelName = _rssContentModels
+                        .SingleOrDefault(model => model.Id == source.ContentModelId)?.ModelName ?? string.Empty;
                 }
 
                 // re-select the SelectedRssContentModel value

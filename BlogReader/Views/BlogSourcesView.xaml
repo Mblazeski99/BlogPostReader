@@ -172,6 +172,7 @@
                         <DataGrid.Columns>
                             
                             <DataGridTextColumn Header="Name" MinWidth="100" Width="1*" Binding="{Binding SourceName, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Content Model" MinWidth="140" Width="1.2*" Binding="{Binding ContentModelName, Mode=OneWay}" />
                             <DataGridTextColumn Header="Url" Width="3*" CellStyle="{StaticResource HyperLinkTextCellStyle}" Binding="{Binding SourceUrl, Mode=OneWay}" />
 
                             <DataGridTemplateColumn Header="Image" Width="80">

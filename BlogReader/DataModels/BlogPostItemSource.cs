@@ -1,4 +1,5 @@
 ﻿using BlogReader.Helpers;
+using Newtonsoft.Json;
 using System.Windows.Media.Imaging;
 
 namespace BlogReader.DataModels
@@ -12,6 +13,7 @@ namespace BlogReader.DataModels
         private BitmapSource _imageSource;
         private bool _active;
         private string _contentModelId;
+        private string _contentModelName;
 
         public string SourceName 
         {
@@ -80,6 +82,17 @@ namespace BlogReader.DataModels
             {
                 _contentModelId = value; 
                 OnPropertyChanged(nameof(ContentModelId));
+            }
+        }
+
+        [JsonIgnore]
+        public string ContentModelName
+        {
+            get { return _contentModelName; }
+            set
+            {
+                _contentModelName = value;
+                OnPropertyChanged(nameof(ContentModelName));
             }
         }
 
