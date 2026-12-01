@@ -63,7 +63,8 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <ListView ItemsSource="{Binding ShownBlogPostItems}">
+                <ListView ItemsSource="{Binding ShownBlogPostItems}"
+                          PreviewMouseWheel="BlogPostItemsList_PreviewMouseWheel">
 
                     <ListView.Style>
                         <Style TargetType="{x:Type ListView}" BasedOn="{StaticResource ListViewStyle}">
