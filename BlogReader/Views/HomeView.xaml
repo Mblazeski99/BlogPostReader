@@ -337,7 +337,7 @@
 
                         <Run Text="{Binding ShownBlogPostItems.Count, Mode=OneWay}" />
                         <Run Text="/" />
-                        <Run Text="{Binding AllBlogPostItems.Count, Mode=OneTime}" />
+                        <Run Text="{Binding AllBlogPostItems.Count, Mode=OneWay}" />
 
                     </TextBlock>
 

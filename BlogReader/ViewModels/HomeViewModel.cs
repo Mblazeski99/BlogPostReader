@@ -22,7 +22,8 @@ namespace BlogReader.ViewModels
         private BlogPostItemPreviewViewModel _selectedBlogPostItemDataContext;
         private bool _isLoading;
         private bool _isExpanded;
-        private int _numberOfItemsShown;
+        private const int PageSize = 20;
+        private int _numberOfItemsShown = PageSize;
         private Visibility _showMoreItemsButtonVisibility = Visibility.Collapsed;
 
         public bool IsLoading
@@ -51,7 +52,14 @@ namespace BlogReader.ViewModels
             get { return _numberOfItemsShown; }
             set
             {
-                _numberOfItemsShown = value;
+                int capped = value < 0 ? 0 : value;
+                if (_allBlogPostItems.Count > 0 && capped > _allBlogPostItems.Count)
+                    capped = _allBlogPostItems.Count;
+
+                if (_numberOfItemsShown == capped)
+                    return;
+
+                _numberOfItemsShown = capped;
                 SetItemsToShow();
                 OnPropertyChanged(nameof(NumberOfItemsShown));
             }
@@ -103,8 +111,6 @@ namespace BlogReader.ViewModels
 
             LoadBlogPostItems();
             _blogPostItemsStore.BlogPostItemsChanged += OnBlogPostItemsChanged;
-
-            NumberOfItemsShown = 20;
         }
 
         public override void Dispose()
@@ -113,16 +119,36 @@ namespace BlogReader.ViewModels
             base.Dispose();
         }
 
-        public void SetItemsToShow()
+        public void SetItemsToShow(bool rebuild = false)
         {
-            IsLoading = true;
-            _shownBlogPostItems.Clear();
-            _shownBlogPostItems.AddRange(_allBlogPostItems.Take(NumberOfItemsShown));
+            int count = _numberOfItemsShown < 0 ? 0 : _numberOfItemsShown;
+            if (count > _allBlogPostItems.Count)
+                count = _allBlogPostItems.Count;
 
-            OnPropertyChanged(nameof(ShownBlogPostItems));
+            bool canAppend = rebuild == false
+                && _shownBlogPostItems.Count <= count
+                && IsShownPrefix();
 
-            ShowMoreItemsButtonVisibility = (_shownBlogPostItems.Count == _allBlogPostItems.Count) ? Visibility.Collapsed : Visibility.Visible;
-            IsLoading = false;
+            if (canAppend == false)
+                _shownBlogPostItems.Clear();
+
+            _shownBlogPostItems.AddRange(
+                _allBlogPostItems.Skip(_shownBlogPostItems.Count).Take(count - _shownBlogPostItems.Count));
+
+            ShowMoreItemsButtonVisibility = _shownBlogPostItems.Count == _allBlogPostItems.Count
+                ? Visibility.Collapsed
+                : Visibility.Visible;
+        }
+
+        private bool IsShownPrefix()
+        {
+            for (int i = 0; i < _shownBlogPostItems.Count; i++)
+            {
+                if (ReferenceEquals(_shownBlogPostItems[i], _allBlogPostItems[i]) == false)
+                    return false;
+            }
+
+            return true;
         }
 
         private void LoadBlogPostItems()
@@ -137,7 +163,7 @@ namespace BlogReader.ViewModels
                     _allBlogPostItems.Add(BlogPostItem.CreateNewCopy(model));
                 }
 
-                SetItemsToShow();
+                SetItemsToShow(rebuild: true);
             }
             catch (Exception ex)
             {

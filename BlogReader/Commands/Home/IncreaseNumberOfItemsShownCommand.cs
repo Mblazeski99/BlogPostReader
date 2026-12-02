@@ -13,8 +13,10 @@ namespace BlogReader.Commands.Home
 
         public override void Execute(object parameter)
         {
+            if (_viewModel.ShownBlogPostItems.Count >= _viewModel.AllBlogPostItems.Count)
+                return;
+
             _viewModel.NumberOfItemsShown += 20;
-            _viewModel.SetItemsToShow();
         }
     }
 }
