@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:viewModels="clr-namespace:BlogReader.ViewModels"
+             xmlns:enums="clr-namespace:BlogReader.DataModels.Enums"
              xmlns:fontAwesome="http://schemas.fontawesome.io/icons/"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=viewModels:ContentModelsViewModel, IsDesignTimeCreatable=True}">
@@ -107,9 +108,9 @@
                                         <Label Content="Summary Tag Name" />
                                         <TextBox Text="{Binding SelectedContentModel.SummaryTag, Mode=TwoWay}" />
 
-                                        <Label Content="Author Tag Name" />
+                                        <Label Content="Author Tag Name" Margin="0 24 0 0" />
                                         <TextBox Text="{Binding SelectedContentModel.AuthorTag, Mode=TwoWay}" />
-
+                                        
                                     </StackPanel>
 
                                     <StackPanel Margin="20 0 0 0">
@@ -133,8 +134,46 @@
                                         <Label Content="Item Link Tag name" />
                                         <TextBox Text="{Binding SelectedContentModel.ItemLinkTag, Mode=TwoWay}" />
 
-                                        <Label Content="Image Tag Name" Margin="0 24 0 0" />
+                                        <Label Content="Image Tag Name" Margin="0 29 0 0" />
                                         <TextBox Text="{Binding SelectedContentModel.ItemImageTag, Mode=TwoWay}" />
+
+                                        <StackPanel Margin="0 15 0 0">
+                                                
+                                            <StackPanel Orientation="Horizontal">
+                                                    
+                                                <Label Content="Content Type" />
+                                                <fontAwesome:ImageAwesome Icon="InfoCircle"
+                                                                          Cursor="Help"
+                                                                          Width="14" Height="14"
+                                                                          Margin="5,5,0,0"
+                                                                          VerticalAlignment="Center"
+                                                                          Foreground="{StaticResource TextMutedBrush}"
+                                                                          ToolTipService.ShowDuration="30000" ToolTipService.InitialShowDelay="200">
+                                                        
+                                                    <fontAwesome:ImageAwesome.ToolTip>
+                                                            
+                                                        <ToolTip MaxWidth="340">
+                                                                
+                                                            <TextBlock TextWrapping="Wrap"
+                                                                       LineHeight="18"
+                                                                       Text="Full content means the RSS item already includes everything needed to show the post, such as the title, date, and content. Link to content usually only includes a link to the post itself, so the reader has to open that page and scrape the missing details before the post can be shown." />
+                                                                
+                                                        </ToolTip>
+                                                            
+                                                    </fontAwesome:ImageAwesome.ToolTip>
+                                                        
+                                                </fontAwesome:ImageAwesome>
+                                                    
+                                            </StackPanel>
+                                                
+                                            <ComboBox Width="200"
+                                                      HorizontalAlignment="Left"
+                                                      ItemsSource="{Binding Converter={StaticResource EnumToItemSourceConverter}, ConverterParameter={x:Type enums:ContentType}}"
+                                                      SelectedValue="{Binding SelectedContentModel.ContentType, Mode=TwoWay}"
+                                                      DisplayMemberPath="DisplayName"
+                                                      SelectedValuePath="Value" />
+                                                
+                                        </StackPanel>
 
                                     </StackPanel>
                                 
@@ -184,6 +223,7 @@
                         <DataGrid.Columns>
 
                             <DataGridTextColumn Header="Model Name" MinWidth="100" Width="3*" Binding="{Binding ModelName, Mode=OneWay}" />
+                            <DataGridTextColumn Header="Content Type" MinWidth="140" Width="1.4*" Binding="{Binding ContentType, Mode=OneWay, Converter={StaticResource EnumDescriptionConverter}}" />
                             <DataGridTextColumn Header="Container Tag" MinWidth="175" Width="2*" Binding="{Binding ItemContainerTag, Mode=OneWay}" />
                             <DataGridTextColumn Header="Title Tag" MinWidth="125" Width="2*" Binding="{Binding TitleTag, Mode=OneWay}" />
                             <DataGridTextColumn Header="Summary Tag" Width="2*" Binding="{Binding SummaryTag, Mode=OneWay}" />

@@ -1,11 +1,12 @@
-﻿using BlogReader.Helpers;
+﻿using BlogReader.DataModels.Enums;
+using BlogReader.Helpers;
 
 namespace BlogReader.DataModels
 {
     public class RssContentModel : BaseEntity
     {
         public string ModelName { get; set; }
-
+        public ContentType ContentType { get; set; } = ContentType.FullContent;
         public string ItemContainerTag { get; set; }
         public string TitleTag { get; set; }
         public string SummaryTag { get; set; }

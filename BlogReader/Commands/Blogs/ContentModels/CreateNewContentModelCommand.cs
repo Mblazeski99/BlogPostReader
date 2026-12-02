@@ -1,4 +1,5 @@
 ﻿using BlogReader.DataModels;
+using BlogReader.DataModels.Enums;
 using BlogReader.ViewModels;
 
 namespace BlogReader.Commands.Blogs.ContentModels
@@ -16,7 +17,8 @@ namespace BlogReader.Commands.Blogs.ContentModels
         {
             _viewModel.SelectedContentModel = new RssContentModel()
             {
-                ModelName = "My Content Model"
+                ModelName = "My Content Model",
+                ContentType = ContentType.FullContent
             };
         }
     }
