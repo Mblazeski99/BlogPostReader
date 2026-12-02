@@ -7,6 +7,7 @@
              xmlns:views="clr-namespace:BlogReader.Views"
              xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:fontAwesome="http://schemas.fontawesome.io/icons/"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=viewModels:HomeViewModel, IsDesignTimeCreatable=True}">
 
@@ -27,6 +28,11 @@
                         Content="Latest" />
 
         <ScrollViewer>
+
+            <ScrollViewer.Resources>
+                <!-- The scrollbar track uses half of this value as the minimum thumb length. -->
+                <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarButtonHeightKey}">96</sys:Double>
+            </ScrollViewer.Resources>
 
             <ScrollViewer.Style>
                 <Style TargetType="{x:Type ScrollViewer}">
