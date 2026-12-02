@@ -257,9 +257,16 @@
 
                                     </TextBlock>
 
-                                    <Image Source="{Binding ImageLink, FallbackValue={StaticResource DefaultSourceImage}}"
-                                           MaxWidth="230"
-                                           Grid.Row="2" />
+                                    <Image MaxWidth="230" Grid.Row="2">
+                                        
+                                        <Image.Source>
+                                            <MultiBinding Converter="{StaticResource BlogPostImageConverter}">
+                                                <Binding Path="ImageLink" />
+                                                <Binding Path="Id" />
+                                            </MultiBinding>
+                                        </Image.Source>
+                                        
+                                    </Image>
 
                                     <Grid Grid.Row="2" Grid.Column="1"
                                           Margin="20 0 0 0">

@@ -21,6 +21,11 @@
   <ItemGroup>
     <None Remove="Assets\Css\preview-blog.css" />
     <None Remove="Assets\DefaultSourceImage.png" />
+    <None Remove="Assets\DefaultBlogImage1.jpg" />
+    <None Remove="Assets\DefaultBlogImage2.jpg" />
+    <None Remove="Assets\DefaultBlogImage3.jpg" />
+    <None Remove="Assets\DefaultBlogImage4.jpg" />
+    <None Remove="Assets\DefaultBlogImage5.jpg" />
   </ItemGroup>
 
   <ItemGroup>
@@ -39,6 +44,11 @@
 
   <ItemGroup>
     <Resource Include="Assets\DefaultSourceImage.png" />
+    <Resource Include="Assets\DefaultBlogImage1.jpg" />
+    <Resource Include="Assets\DefaultBlogImage2.jpg" />
+    <Resource Include="Assets\DefaultBlogImage3.jpg" />
+    <Resource Include="Assets\DefaultBlogImage4.jpg" />
+    <Resource Include="Assets\DefaultBlogImage5.jpg" />
   </ItemGroup>
 
   <ItemGroup>
