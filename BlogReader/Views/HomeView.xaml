@@ -64,7 +64,8 @@
                 </Grid.RowDefinitions>
 
                 <ListView ItemsSource="{Binding ShownBlogPostItems}"
-                          PreviewMouseWheel="BlogPostItemsList_PreviewMouseWheel">
+                          PreviewMouseWheel="BlogPostItemsList_PreviewMouseWheel"
+                          PreviewMouseRightButtonDown="BlogPostItemsList_PreviewMouseRightButtonDown">
 
                     <ListView.Style>
                         <Style TargetType="{x:Type ListView}" BasedOn="{StaticResource ListViewStyle}">
@@ -94,7 +95,71 @@
                                     BorderBrush="{StaticResource BorderBrush}"
                                     BorderThickness="1"
                                     CornerRadius="12"
-                                    Padding="18,16">
+                                    Padding="18,16"
+                                    Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=views:HomeView}}">
+
+                                <Border.ContextMenu>
+                                    
+                                    <ContextMenu Background="{StaticResource SecondaryBackgroundColorBrush}"
+                                                 BorderBrush="{StaticResource BorderStrongBrush}"
+                                                 BorderThickness="1"
+                                                 Foreground="{StaticResource PrimaryFontColorBrush}"
+                                                 Padding="4"
+                                                 OverridesDefaultStyle="True">
+                                        
+                                        <ContextMenu.Template>
+                                            <ControlTemplate TargetType="ContextMenu">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        Padding="{TemplateBinding Padding}"
+                                                        CornerRadius="10">
+                                                    <StackPanel IsItemsHost="True" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </ContextMenu.Template>
+
+                                        <MenuItem Header="Open link in new browser"
+                                                  OverridesDefaultStyle="True"
+                                                  FocusVisualStyle="{x:Null}"
+                                                  Foreground="{StaticResource PrimaryFontColorBrush}"
+                                                  Background="Transparent"
+                                                  Padding="12,8"
+                                                  Cursor="Hand"
+                                                  Command="{Binding PlacementTarget.Tag.OpenBlogPostItemLinkCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}">
+                                            
+                                            <MenuItem.Template>
+                                                
+                                                <ControlTemplate TargetType="MenuItem">
+                                                    
+                                                    <Border x:Name="Item"
+                                                            Background="{TemplateBinding Background}"
+                                                            CornerRadius="8"
+                                                            Padding="{TemplateBinding Padding}">
+                                                        
+                                                        <ContentPresenter ContentSource="Header"
+                                                                          HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                                          RecognizesAccessKey="True" />
+                                                        
+                                                    </Border>
+                                                    
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsHighlighted" Value="True">
+                                                            <Setter TargetName="Item" Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
+                                                        </Trigger>
+                                                        <Trigger Property="IsEnabled" Value="False">
+                                                            <Setter Property="Opacity" Value="0.45" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                    
+                                                </ControlTemplate>
+                                                
+                                            </MenuItem.Template>
+                                            
+                                        </MenuItem>
+                                    </ContextMenu>
+                                </Border.ContextMenu>
 
                                 <interactivity:Interaction.Triggers>
                                     <interactivity:EventTrigger EventName="PreviewMouseLeftButtonUp">

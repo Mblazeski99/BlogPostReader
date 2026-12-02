@@ -86,6 +86,7 @@ namespace BlogReader.ViewModels
         public BaseCommand DeSelectBlogPostItemCommand { get; }
         public BaseCommand ToggleIsExpandedCommand { get; }
         public BaseCommand IncreaseNumberOfItemsShownCommand { get; }
+        public BaseCommand OpenBlogPostItemLinkCommand { get; }
 
         public HomeViewModel(BlogPostItemsStore blogPostItemsStore, NotificationsStore notificationsStore)
         {
@@ -96,6 +97,7 @@ namespace BlogReader.ViewModels
             DeSelectBlogPostItemCommand = new DeSelectBlogPostItemCommand(this);
             ToggleIsExpandedCommand = new ToggleIsExpandedCommand(this);
             IncreaseNumberOfItemsShownCommand = new IncreaseNumberOfItemsShownCommand(this);
+            OpenBlogPostItemLinkCommand = new OpenBlogPostItemLinkCommand();
 
             SelectedBlogPostItemDataContext = new BlogPostItemPreviewViewModel();
 
