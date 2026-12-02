@@ -112,6 +112,21 @@ namespace BlogReader.ViewModels
             return _dataPropertyErrors.Any(dpi => string.IsNullOrEmpty(dpi.Value) == false);
         }
 
+        public bool ContentModelNameAlreadyExists()
+        {
+            if (SelectedContentModel == null || string.IsNullOrWhiteSpace(SelectedContentModel.ModelName))
+                return false;
+
+            bool isNewModel = _rssContentModels.Any(model => model.Id == SelectedContentModel.Id) == false;
+            if (isNewModel == false)
+                return false;
+
+            string name = SelectedContentModel.ModelName.Trim();
+
+            return _rssContentModels.Any(model =>
+                string.Equals(model.ModelName?.Trim(), name, StringComparison.OrdinalIgnoreCase));
+        }
+
         private void LoadContentModels()
         {
             IsItemsGridLoading = true;

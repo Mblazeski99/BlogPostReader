@@ -34,6 +34,11 @@ namespace BlogReader.Commands.Blogs.ContentModels
                     string errorMsg = "This field is required!";
                     _viewModel.AddDataPropertyError(nameof(_viewModel.SelectedContentModel.ModelName), errorMsg);
                 }
+                else if (_viewModel.ContentModelNameAlreadyExists())
+                {
+                    string errorMsg = "Name already in use!";
+                    _viewModel.AddDataPropertyError(nameof(_viewModel.SelectedContentModel.ModelName), errorMsg);
+                }
 
                 if (string.IsNullOrEmpty(_viewModel.SelectedContentModel.ItemContainerTag))
                 {
