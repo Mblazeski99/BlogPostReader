@@ -6,6 +6,7 @@
              xmlns:viewModels="clr-namespace:BlogReader.ViewModels"
              xmlns:fontAwesome="http://schemas.fontawesome.io/icons/"
              xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:enums="clr-namespace:BlogReader.DataModels.Enums"
              xmlns:gfp="clr-namespace:BlogReader.CustomControls.GridFilterPopup"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=viewModels:NotificationsLogViewModel, IsDesignTimeCreatable=True}">
@@ -78,8 +79,27 @@
                                 <DataTemplate>
 
                                     <TextBlock Text="{Binding MessageType, Mode=OneWay}"
-                                               Foreground="{Binding MessageTypeColor}"
-                                               Margin="5 0 0 0" />
+                                               Margin="5 0 0 0">
+                                        
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                
+                                                <Setter Property="Foreground" Value="{StaticResource InformationColorBrush}" />
+                                                
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding MessageType}" Value="{x:Static enums:MessageType.Error}">
+                                                        <Setter Property="Foreground" Value="{StaticResource ErrorColorBrush}" />
+                                                    </DataTrigger>
+                                                    
+                                                    <DataTrigger Binding="{Binding MessageType}" Value="{x:Static enums:MessageType.Success}">
+                                                        <Setter Property="Foreground" Value="{StaticResource SuccessColorBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                                
+                                            </Style>
+                                        </TextBlock.Style>
+                                        
+                                    </TextBlock>
 
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>

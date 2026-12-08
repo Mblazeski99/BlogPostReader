@@ -1,5 +1,4 @@
 ﻿using BlogReader.Helpers;
-using Newtonsoft.Json;
 using System.Windows.Media.Imaging;
 
 namespace BlogReader.DataModels
@@ -85,7 +84,6 @@ namespace BlogReader.DataModels
             }
         }
 
-        [JsonIgnore]
         public string ContentModelName
         {
             get { return _contentModelName; }

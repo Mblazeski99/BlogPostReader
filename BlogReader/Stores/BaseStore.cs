@@ -1,7 +1,4 @@
-﻿using Newtonsoft.Json;
-using Serilog;
 using System;
-using System.Collections.Generic;
 using System.IO;
 
 namespace BlogReader.Stores
@@ -16,22 +13,6 @@ namespace BlogReader.Stores
             if (Directory.Exists(DataItemsFolderPath) == false)
             {
                 Directory.CreateDirectory(DataItemsFolderPath);
-            }
-        }
-
-        public virtual void SaveItemsToFile<T>(string path, List<T> data)
-        {
-            try
-            {
-                using (StreamWriter sw = new StreamWriter(path, false))
-                {
-                    var serializedData = JsonConvert.SerializeObject(data);
-                    sw.WriteLine(serializedData);
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "SaveItemsToFile failed!");
             }
         }
 

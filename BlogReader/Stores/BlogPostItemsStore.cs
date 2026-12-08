@@ -1,8 +1,9 @@
-﻿using BlogReader.DataModels;
+using BlogReader.Data;
+using BlogReader.DataModels;
 using BlogReader.Helpers;
-using Newtonsoft.Json;
 using Serilog;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
@@ -14,10 +15,8 @@ namespace BlogReader.Stores
 {
     public class BlogPostItemsStore : BaseStore
     {
-        private readonly string _blogPostItemsFilePath = String.Empty;
-        private readonly string _blogPostItemSourcesFilePath = String.Empty;
-        private readonly string _blogPostItemSourceUploadsFolderPath = String.Empty;
-        private readonly string _rssContentModelsFilePath = String.Empty;
+        private readonly BlogReaderDb _database;
+        private readonly string _blogPostItemSourceUploadsFolderPath;
 
         private readonly ObservableCollection<BlogPostItemSource> _blogPostItemSources = new ObservableCollection<BlogPostItemSource>();
         private readonly ObservableCollection<BlogPostItem> _blogPostItems = new ObservableCollection<BlogPostItem>();
@@ -28,71 +27,31 @@ namespace BlogReader.Stores
         public event EventHandler RssContentModelsChanged;
         public event EventHandler OnException;
 
-        public BlogPostItemsStore() : base()
+        public BlogPostItemsStore(BlogReaderDb database) : base()
         {
+            _database = database;
+            _blogPostItemSourceUploadsFolderPath = database.SourceUploadsFolderPath;
+
             try
             {
-                _blogPostItemsFilePath = DataItemsFolderPath + @"\BlogPostItems.txt";
-                _blogPostItemSourcesFilePath = DataItemsFolderPath + @"\BlogPostItemSources.txt";
-                _blogPostItemSourceUploadsFolderPath = DataItemsFolderPath + @"\BlogPostItemSourceUploads";
-                _rssContentModelsFilePath = DataItemsFolderPath + @"\RssContentModels.txt";
-
-                if (File.Exists(_blogPostItemsFilePath))
+                foreach (var blogPostItem in _database.GetAllBlogPostItems())
                 {
-                    using (StreamReader sr = new StreamReader(_blogPostItemsFilePath))
-                    {
-                        string blogPostItemsJson = sr.ReadToEnd();
-                        if (!String.IsNullOrEmpty(blogPostItemsJson))
-                        {
-                            _blogPostItems = JsonConvert.DeserializeObject<ObservableCollection<BlogPostItem>>(blogPostItemsJson);
-                        }
-                    }
-                }
-                else
-                {
-                    using (FileStream fs = File.Create(_blogPostItemsFilePath)) { }
+                    _blogPostItems.Add(blogPostItem);
                 }
 
-                if (File.Exists(_blogPostItemSourcesFilePath))
+                foreach (var source in _database.GetAllBlogPostItemSources())
                 {
-                    using (StreamReader sr = new StreamReader(_blogPostItemSourcesFilePath))
-                    {
-                        string blogPostItemSourcesJson = sr.ReadToEnd();
-                        if (!String.IsNullOrEmpty(blogPostItemSourcesJson))
-                        {
-                            _blogPostItemSources = JsonConvert.DeserializeObject<ObservableCollection<BlogPostItemSource>>(blogPostItemSourcesJson);
-                        }
-                    }
-                }
-                else
-                {
-                    using (FileStream fs = File.Create(_blogPostItemSourcesFilePath)) { }
+                    _blogPostItemSources.Add(source);
                 }
 
-                if (Directory.Exists(_blogPostItemSourceUploadsFolderPath) == false)
+                foreach (var model in _database.GetAllRssContentModels())
                 {
-                    Directory.CreateDirectory(_blogPostItemSourceUploadsFolderPath);
-                }
-
-                if (File.Exists(_rssContentModelsFilePath))
-                {
-                    using (StreamReader sr = new StreamReader(_rssContentModelsFilePath))
-                    {
-                        string rssContentModelsJson = sr.ReadToEnd();
-                        if (!String.IsNullOrEmpty(rssContentModelsJson))
-                        {
-                            _rssContentModels = JsonConvert.DeserializeObject<ObservableCollection<RssContentModel>>(rssContentModelsJson);
-                        }
-                    }
-                }
-                else
-                {
-                    using (FileStream fs = File.Create(_rssContentModelsFilePath)) { }
+                    _rssContentModels.Add(model);
                 }
 
                 FetchAllBlogPostSourceData();
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 Log.Error(ex, "BlogPostItemsStore constructor failed!");
             }
@@ -117,37 +76,31 @@ namespace BlogReader.Stores
 
         public void AddOrUpdateBlogPostItem(BlogPostItem blogPostItem)
         {
-            var existingBlogPostItem = _blogPostItems.SingleOrDefault(b => b.Id == blogPostItem.Id);
-            if (existingBlogPostItem == null)
-            {
-                blogPostItem.DateCreated = DateTime.Now;
-                _blogPostItems.Add(blogPostItem);
-            }
-            else
-            {
-                BlogPostItem.Copy(blogPostItem, existingBlogPostItem);
-                existingBlogPostItem.DateModified = DateTime.Now;
-            }
-
+            var persisted = UpsertBlogPostItemInMemory(blogPostItem);
+            _database.UpsertBlogPostItem(persisted);
             BlogPostItemsChanged?.Invoke(_blogPostItems, EventArgs.Empty);
         }
 
         public void RemoveBlogPostItem(string blogPostItemId)
         {
             var itemToRemove = _blogPostItems.SingleOrDefault(bpi => bpi.Id == blogPostItemId);
+            var modified = DateTime.Now;
             itemToRemove.IsDeleted = true;
-            SaveBlogPostItemsToFile();
+            itemToRemove.DateModified = modified;
+            _database.MarkBlogPostItemDeleted(blogPostItemId, modified);
             BlogPostItemsChanged?.Invoke(_blogPostItems, EventArgs.Empty);
         }
-        
+
         public void ClearBlogPostItems()
         {
+            var modified = DateTime.Now;
             foreach (var blogPostItem in _blogPostItems)
             {
                 blogPostItem.IsDeleted = true;
+                blogPostItem.DateModified = modified;
             }
 
-            SaveBlogPostItemsToFile();
+            _database.MarkAllBlogPostItemsDeleted(modified);
             BlogPostItemsChanged?.Invoke(_blogPostItems, EventArgs.Empty);
         }
         #endregion
@@ -156,34 +109,15 @@ namespace BlogReader.Stores
         public BlogPostItemSource GetBlogItemSourceById(string id)
         {
             var selectedSource = _blogPostItemSources.SingleOrDefault(s => s.Id == id);
-            if (File.Exists(selectedSource?.ImagePath))
-            {
-                var sourceImage = new BitmapImage();
-                sourceImage.BeginInit();
-                sourceImage.CacheOption = BitmapCacheOption.OnLoad;
-                sourceImage.UriSource = new Uri(selectedSource?.ImagePath);
-                sourceImage.EndInit();
-
-                selectedSource.ImageSource = sourceImage;
-            }
-
+            LoadSourceImage(selectedSource);
             return selectedSource;
         }
-        
+
         public ObservableCollection<BlogPostItemSource> GetAllBlogPostItemSources()
         {
             foreach (var sourceItem in _blogPostItemSources)
             {
-                if (File.Exists(sourceItem?.ImagePath))
-                { 
-                    var sourceImage = new BitmapImage();
-                    sourceImage.BeginInit();
-                    sourceImage.CacheOption = BitmapCacheOption.OnLoad;
-                    sourceImage.UriSource = new Uri(sourceItem.ImagePath);
-                    sourceImage.EndInit();
-
-                    sourceItem.ImageSource = sourceImage;
-                }
+                LoadSourceImage(sourceItem);
             }
 
             return _blogPostItemSources.ToObservableCollection();
@@ -215,19 +149,22 @@ namespace BlogReader.Stores
                     existingItemSource.DateModified = DateTime.Now;
                 }
 
+                Directory.CreateDirectory(_blogPostItemSourceUploadsFolderPath);
+
                 BitmapEncoder encoder = new PngBitmapEncoder();
                 encoder.Frames.Add(BitmapFrame.Create(itemSource.ImageSource));
-            
+
                 using (var fileStream = new FileStream(sourceImagePath, FileMode.Create, FileAccess.Write))
                 {
                     encoder.Save(fileStream);
                     fileStream.Close();
                 }
 
-                SaveBlogSourcesToFile();
+                var persisted = existingItemSource ?? itemSource;
+                _database.UpsertBlogPostItemSource(persisted);
                 BlogPostItemSourcesChanged?.Invoke(itemSource, EventArgs.Empty);
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 OnException?.Invoke("Failed to update blog item source!", new ErrorEventArgs(ex));
                 Log.Error(ex, "Failed to update blog item source: {sourceId}", itemSource?.Id);
@@ -241,6 +178,7 @@ namespace BlogReader.Stores
             _blogPostItemSources.Remove(itemSourceToRemove);
             BlogPostItemSourcesChanged?.Invoke(itemSourceToRemove, EventArgs.Empty);
 
+            _database.DeleteBlogPostItemSource(sourceId);
             File.Delete(itemSourceToRemove.ImagePath);
         }
         #endregion
@@ -263,9 +201,10 @@ namespace BlogReader.Stores
             {
                 RssContentModel.Copy(model, existingModel);
                 existingModel.DateModified = DateTime.Now;
-
-                SaveBlogSourcesToFile();
             }
+
+            var persisted = existingModel ?? model;
+            _database.UpsertRssContentModel(persisted);
 
             RssContentModelsChanged?.Invoke(_rssContentModels, EventArgs.Empty);
             BlogPostItemSourcesChanged?.Invoke(_blogPostItemSources, EventArgs.Empty);
@@ -276,6 +215,7 @@ namespace BlogReader.Stores
             try
             {
                 var modelToRemove = _rssContentModels.SingleOrDefault(m => m.Id == modelId);
+                var modified = DateTime.Now;
 
                 _rssContentModels.Remove(modelToRemove);
 
@@ -285,15 +225,16 @@ namespace BlogReader.Stores
                     if (string.IsNullOrEmpty(source.ContentModelId) == false && source.ContentModelId == modelToRemove.Id)
                     {
                         source.ContentModelId = null;
+                        source.DateModified = modified;
                     }
                 }
 
-                SaveBlogSourcesToFile();
+                _database.DeleteRssContentModelAndClearSources(modelId, modified);
 
                 RssContentModelsChanged?.Invoke(modelToRemove, EventArgs.Empty);
                 BlogPostItemSourcesChanged?.Invoke(_blogPostItemSources, EventArgs.Empty);
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 OnException?.Invoke("Failed to remove rss content model!", new ErrorEventArgs(ex));
                 Log.Error(ex, "Failed to remove rss content model: {modelId}", modelId);
@@ -306,12 +247,44 @@ namespace BlogReader.Stores
         }
         #endregion
 
-        public override void Dispose()
+        private void LoadSourceImage(BlogPostItemSource sourceItem)
         {
-            SaveBlogPostItemsToFile();
-            SaveBlogSourcesToFile();
-            SaveItemsToFile(_rssContentModelsFilePath, _rssContentModels.ToList());
-            base.Dispose();
+            try
+            {
+                if (File.Exists(sourceItem?.ImagePath) == false)
+                {
+                    return;
+                }
+
+                var sourceImage = new BitmapImage();
+                sourceImage.BeginInit();
+                sourceImage.CacheOption = BitmapCacheOption.OnLoad;
+                sourceImage.UriSource = new Uri(sourceItem.ImagePath);
+                sourceImage.EndInit();
+
+                sourceItem.ImageSource = sourceImage;
+            }
+            catch (Exception ex) 
+            {
+                string msg = $"Failed to load source image for: '{sourceItem.SourceName}'";
+                OnException?.Invoke(msg, new ErrorEventArgs(ex));
+                Log.Error(ex, msg);
+            }
+        }
+
+        private BlogPostItem UpsertBlogPostItemInMemory(BlogPostItem blogPostItem)
+        {
+            var existingBlogPostItem = _blogPostItems.SingleOrDefault(b => b.Id == blogPostItem.Id);
+            if (existingBlogPostItem == null)
+            {
+                blogPostItem.DateCreated = DateTime.Now;
+                _blogPostItems.Add(blogPostItem);
+                return blogPostItem;
+            }
+
+            BlogPostItem.Copy(blogPostItem, existingBlogPostItem);
+            existingBlogPostItem.DateModified = DateTime.Now;
+            return existingBlogPostItem;
         }
 
         private void FetchAllBlogPostSourceData()
@@ -336,6 +309,7 @@ namespace BlogReader.Stores
                 XmlDocument doc = new XmlDocument();
                 doc.LoadXml(strResponse);
 
+                var changedItems = new List<BlogPostItem>();
                 var blogItems = doc.GetElementsByTagName(contentModel.ItemContainerTag);
                 foreach (XmlNode blogItem in blogItems)
                 {
@@ -399,7 +373,7 @@ namespace BlogReader.Stores
                         }
                     }
 
-                    var blogPostItem = _blogPostItems.SingleOrDefault(bpi => 
+                    var blogPostItem = _blogPostItems.SingleOrDefault(bpi =>
                         bpi.SourceId == source.Id
                         && bpi.Title == title);
 
@@ -414,10 +388,12 @@ namespace BlogReader.Stores
                     blogPostItem.Title = title;
                     blogPostItem.SourceId = source.Id;
 
-                    AddOrUpdateBlogPostItem(blogPostItem);
+                    var persisted = UpsertBlogPostItemInMemory(blogPostItem);
+                    changedItems.Add(persisted);
+                    BlogPostItemsChanged?.Invoke(_blogPostItems, EventArgs.Empty);
                 }
 
-                SaveBlogPostItemsToFile();
+                _database.UpsertBlogPostItems(changedItems);
             }
             catch (Exception ex)
             {
@@ -425,21 +401,6 @@ namespace BlogReader.Stores
                 OnException?.Invoke(msg, new ErrorEventArgs(ex));
                 Log.Error(ex, msg);
             }
-        }
-
-        private void SaveBlogPostItemsToFile()
-        {
-            SaveItemsToFile(_blogPostItemsFilePath, _blogPostItems.ToList());
-        }
-
-        private void SaveBlogSourcesToFile()
-        {
-            foreach (var sourceItem in _blogPostItemSources)
-            {
-                sourceItem.ImageSource = null;
-            }
-
-            SaveItemsToFile(_blogPostItemSourcesFilePath, _blogPostItemSources.ToList());
         }
     }
 }

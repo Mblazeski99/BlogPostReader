@@ -87,7 +87,10 @@ namespace BlogReader
 
                 base.OnStartup(e);
             }
-            catch (Exception ex) { }
+            catch (Exception ex)
+            {
+                Log.Fatal(ex, "Application startup failed");
+            }
         }
 
         protected override void OnExit(ExitEventArgs e)

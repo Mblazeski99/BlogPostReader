@@ -1,4 +1,5 @@
-﻿using BlogReader.Stores;
+﻿using BlogReader.Data;
+using BlogReader.Stores;
 using BlogReader.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -26,6 +27,7 @@ namespace BlogReader.HostBuilders
         {
             hostBuilder.ConfigureServices(services =>
             {
+                services.AddSingleton<BlogReaderDb>();
                 services.AddSingleton<NavigationStore>();
                 services.AddSingleton<NotificationsStore>();
                 services.AddSingleton<BlogPostItemsStore>();

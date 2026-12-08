@@ -39,17 +39,6 @@ namespace BlogReader.DataModels
             }
         }
 
-        // TODO: DataModel should probably not reference App resources -> Move this getter to viewmodel or a better place.
-        public string MessageTypeColor
-        {
-            get
-            {
-                string messageType = MessageType.ToString();
-                string color = AppData.App.Resources[$"{messageType}Color"].ToString();
-                return color;
-            }
-        }
-
         public Notification() { }
 
         public Notification(MessageType messageType, string message, string exception = null)
