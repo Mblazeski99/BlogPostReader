@@ -11,6 +11,7 @@ namespace BlogReader.CustomControls
     {
         private CoreWebView2Environment _environment;
         private CoreWebView2EnvironmentOptions _environmentOptions;
+        private bool _isDisposed;
 
         public string BackgroundColor
         {
@@ -62,9 +63,19 @@ namespace BlogReader.CustomControls
             try
             {
                 var webView = d as ExtendedWebView;
+                if (webView == null || webView._isDisposed)
+                {
+                    return;
+                }
+
                 string htmlContent = e.NewValue?.ToString() != null ? e.NewValue?.ToString() : "";
 
                 await webView.EnsureCoreWebView2Async(webView._environment);
+                if (webView._isDisposed)
+                {
+                    return;
+                }
+
                 webView.NavigateToString(htmlContent);
             }
             catch (Exception ex) 
@@ -75,7 +86,33 @@ namespace BlogReader.CustomControls
 
         public ExtendedWebView() : base()
         {
+            Unloaded += OnUnloaded;
             EnsureCreated();
+        }
+
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            Unloaded -= OnUnloaded;
+            Dispatcher.BeginInvoke(new Action(DisposeWebView));
+        }
+
+        private void DisposeWebView()
+        {
+            if (_isDisposed)
+            {
+                return;
+            }
+
+            _isDisposed = true;
+
+            try
+            {
+                Dispose();
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to dispose ExtendedWebView");
+            }
         }
 
         private async void EnsureCreated()
@@ -88,8 +125,17 @@ namespace BlogReader.CustomControls
                 };
 
                 this._environment = await CoreWebView2Environment.CreateAsync(options: _environmentOptions);
+                if (_isDisposed)
+                {
+                    return;
+                }
 
                 await EnsureCoreWebView2Async(this._environment);
+                if (_isDisposed)
+                {
+                    return;
+                }
+
                 NavigateToString(HTMLContent);
             }
             catch (Exception ex) 

@@ -82,6 +82,7 @@ namespace BlogReader.ViewModels
 
         public override void Dispose()
         {
+            _blogPostItemsStore.BlogPostItemsChanged -= OnBlogPostItemsChanged;
             PreviewBlogPostItemCommand.Dispose();
             base.Dispose();
         }

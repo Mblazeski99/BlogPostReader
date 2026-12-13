@@ -90,6 +90,12 @@ namespace BlogReader.ViewModels
             _blogPostItemsStore.RssContentModelsChanged += OnContentModelsUpdated;
         }
 
+        public override void Dispose()
+        {
+            _blogPostItemsStore.RssContentModelsChanged -= OnContentModelsUpdated;
+            base.Dispose();
+        }
+
         public void AddDataPropertyError(string propertyName, string errorMessage)
         {
             if (_dataPropertyErrors.ContainsKey(propertyName) == false)

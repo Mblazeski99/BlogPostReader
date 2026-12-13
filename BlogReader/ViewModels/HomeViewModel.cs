@@ -115,6 +115,7 @@ namespace BlogReader.ViewModels
 
         public override void Dispose()
         {
+            _blogPostItemsStore.BlogPostItemsChanged -= OnBlogPostItemsChanged;
             AppData.App.MainWindow.Title = "Blog Reader";
             base.Dispose();
         }

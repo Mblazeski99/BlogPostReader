@@ -141,6 +141,15 @@ namespace BlogReader.ViewModels
             _blogPostItemsStore.BlogPostItemSourcesChanged += OnSourcesUpdated;
         }
 
+        public override void Dispose()
+        {
+            _blogPostItemsStore.BlogPostItemSourcesChanged -= OnSourcesUpdated;
+            InsertOrUpdateBlogItemSourceCommand.OnExecuted -= InvokeItemRemovedEvent;
+            RemoveBlogSourceItemCommand.OnExecuted -= InvokeItemRemovedEvent;
+            EditBlogSourceItemCommand.OnExecuted -= InvokeItemSelectedEvent;
+            base.Dispose();
+        }
+
         public void AddDataPropertyError(string propertyName, string errorMessage) 
         {
             if (_dataPropertyErrors.ContainsKey(propertyName) == false)
