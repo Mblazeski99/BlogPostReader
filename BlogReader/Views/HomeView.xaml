@@ -71,7 +71,8 @@
 
                 <ListView ItemsSource="{Binding ShownBlogPostItems}"
                           PreviewMouseWheel="BlogPostItemsList_PreviewMouseWheel"
-                          PreviewMouseRightButtonDown="BlogPostItemsList_PreviewMouseRightButtonDown">
+                          PreviewMouseRightButtonDown="BlogPostItemsList_PreviewMouseRightButtonDown"
+                          PreviewKeyDown="BlogPostItemsList_PreviewKeyDown">
 
                     <ListView.Style>
                         <Style TargetType="{x:Type ListView}" BasedOn="{StaticResource ListViewStyle}">
