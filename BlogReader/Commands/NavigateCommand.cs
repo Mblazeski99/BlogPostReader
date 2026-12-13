@@ -58,7 +58,7 @@ namespace BlogReader.Commands
 
                     case nameof(SettingsViewModel):
                         if (_navigationStore.CurrentViewModel.GetType() != typeof(SettingsViewModel))
-                            viewModel = new SettingsViewModel();
+                            viewModel = new SettingsViewModel(_blogPostItemsStore, _notificationsStore);
                         break;
 
                     default:

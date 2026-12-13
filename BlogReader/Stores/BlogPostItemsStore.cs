@@ -21,10 +21,12 @@ namespace BlogReader.Stores
         private readonly ObservableCollection<BlogPostItemSource> _blogPostItemSources = new ObservableCollection<BlogPostItemSource>();
         private readonly ObservableCollection<BlogPostItem> _blogPostItems = new ObservableCollection<BlogPostItem>();
         private readonly ObservableCollection<RssContentModel> _rssContentModels = new ObservableCollection<RssContentModel>();
+        private readonly ObservableCollection<HiddenAuthor> _hiddenAuthors = new ObservableCollection<HiddenAuthor>();
 
         public event EventHandler BlogPostItemSourcesChanged;
         public event EventHandler BlogPostItemsChanged;
         public event EventHandler RssContentModelsChanged;
+        public event EventHandler HiddenAuthorsChanged;
         public event EventHandler OnException;
 
         public BlogPostItemsStore(BlogReaderDb database) : base()
@@ -47,6 +49,12 @@ namespace BlogReader.Stores
                 foreach (var model in _database.GetAllRssContentModels())
                 {
                     _rssContentModels.Add(model);
+                }
+
+                foreach (var hiddenAuthor in _database.GetAllHiddenAuthors())
+                {
+                    hiddenAuthor.SourceName = GetSourceName(hiddenAuthor.SourceId);
+                    _hiddenAuthors.Add(hiddenAuthor);
                 }
 
                 FetchAllBlogPostSourceData();
@@ -179,6 +187,7 @@ namespace BlogReader.Stores
             BlogPostItemSourcesChanged?.Invoke(itemSourceToRemove, EventArgs.Empty);
 
             _database.DeleteBlogPostItemSource(sourceId);
+            RemoveHiddenAuthorsForSource(sourceId);
             File.Delete(itemSourceToRemove.ImagePath);
         }
         #endregion
@@ -246,6 +255,102 @@ namespace BlogReader.Stores
             return _rssContentModels.SingleOrDefault(cm => cm.Id == id);
         }
         #endregion
+
+        #region Hidden Authors
+        public bool IsAuthorHidden(string sourceId, string author)
+        {
+            string normalizedName = AuthorName.Normalize(author);
+            if (string.IsNullOrEmpty(sourceId) || string.IsNullOrEmpty(normalizedName))
+            {
+                return false;
+            }
+
+            return _hiddenAuthors.Any(hiddenAuthor =>
+                hiddenAuthor.SourceId == sourceId
+                && hiddenAuthor.NormalizedName == normalizedName);
+        }
+
+        public ObservableCollection<HiddenAuthor> GetAllHiddenAuthors()
+        {
+            foreach (var hiddenAuthor in _hiddenAuthors)
+            {
+                hiddenAuthor.SourceName = GetSourceName(hiddenAuthor.SourceId);
+            }
+
+            return _hiddenAuthors
+                .OrderBy(hiddenAuthor => hiddenAuthor.Name)
+                .ThenBy(hiddenAuthor => hiddenAuthor.SourceName)
+                .ToObservableCollection();
+        }
+
+        public void HideAuthor(string sourceId, string author)
+        {
+            string name = AuthorName.Collapse(author);
+            string normalizedName = AuthorName.Normalize(author);
+            if (string.IsNullOrEmpty(sourceId) || string.IsNullOrEmpty(normalizedName))
+            {
+                return;
+            }
+
+            if (IsAuthorHidden(sourceId, author))
+            {
+                return;
+            }
+
+            var hiddenAuthor = new HiddenAuthor
+            {
+                SourceId = sourceId,
+                Name = name,
+                NormalizedName = normalizedName,
+                SourceName = GetSourceName(sourceId),
+                DateCreated = DateTime.Now
+            };
+
+            _database.InsertHiddenAuthor(hiddenAuthor);
+            _hiddenAuthors.Add(hiddenAuthor);
+            HiddenAuthorsChanged?.Invoke(_hiddenAuthors, EventArgs.Empty);
+        }
+
+        public void UnhideAuthor(string id)
+        {
+            var hiddenAuthor = _hiddenAuthors.SingleOrDefault(item => item.Id == id);
+            if (hiddenAuthor == null)
+            {
+                return;
+            }
+
+            _database.DeleteHiddenAuthor(id);
+            _hiddenAuthors.Remove(hiddenAuthor);
+            HiddenAuthorsChanged?.Invoke(hiddenAuthor, EventArgs.Empty);
+        }
+        #endregion
+
+        private string GetSourceName(string sourceId)
+        {
+            if (string.IsNullOrEmpty(sourceId))
+            {
+                return "Unknown source";
+            }
+
+            return _blogPostItemSources.SingleOrDefault(source => source.Id == sourceId)?.SourceName
+                ?? "Unknown source";
+        }
+
+        private void RemoveHiddenAuthorsForSource(string sourceId)
+        {
+            var hiddenAuthors = _hiddenAuthors.Where(hiddenAuthor => hiddenAuthor.SourceId == sourceId).ToList();
+            if (hiddenAuthors.Count == 0)
+            {
+                return;
+            }
+
+            foreach (var hiddenAuthor in hiddenAuthors)
+            {
+                _hiddenAuthors.Remove(hiddenAuthor);
+            }
+
+            HiddenAuthorsChanged?.Invoke(sourceId, EventArgs.Empty);
+        }
 
         private void LoadSourceImage(BlogPostItemSource sourceItem)
         {

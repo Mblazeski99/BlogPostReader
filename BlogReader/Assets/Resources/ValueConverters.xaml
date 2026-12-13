@@ -10,5 +10,6 @@
     <converters:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
     <converters:EnumToItemSourceConverter x:Key="EnumToItemSourceConverter" />
     <converters:BlogPostImageConverter x:Key="BlogPostImageConverter" />
+    <converters:HideAuthorMenuHeaderConverter x:Key="HideAuthorMenuHeaderConverter" />
 
 </ResourceDictionary>

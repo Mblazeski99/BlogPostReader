@@ -112,9 +112,62 @@ namespace BlogReader.Data
         public void DeleteBlogPostItemSource(string id)
         {
             using (var connection = OpenConnection())
+            using (var transaction = connection.BeginTransaction())
             {
                 connection.Execute(
+                    "DELETE FROM HiddenAuthors WHERE SourceId = @Id",
+                    new { Id = id },
+                    transaction);
+                connection.Execute(
                     "DELETE FROM BlogPostItemSources WHERE Id = @Id",
+                    new { Id = id },
+                    transaction);
+                transaction.Commit();
+            }
+        }
+
+        public List<HiddenAuthor> GetAllHiddenAuthors()
+        {
+            using (var connection = OpenConnection())
+            {
+                return connection.Query<HiddenAuthorRow>(
+                    @"SELECT Id, SourceId, Name, NormalizedName, DateCreated
+                      FROM HiddenAuthors")
+                    .Select(MapHiddenAuthor)
+                    .ToList();
+            }
+        }
+
+        public void InsertHiddenAuthor(HiddenAuthor hiddenAuthor)
+        {
+            if (hiddenAuthor == null)
+            {
+                return;
+            }
+
+            using (var connection = OpenConnection())
+            {
+                connection.Execute(
+                    @"INSERT INTO HiddenAuthors (Id, SourceId, Name, NormalizedName, DateCreated)
+                      VALUES (@Id, @SourceId, @Name, @NormalizedName, @DateCreated)
+                      ON CONFLICT(SourceId, NormalizedName) DO NOTHING",
+                    new
+                    {
+                        hiddenAuthor.Id,
+                        hiddenAuthor.SourceId,
+                        hiddenAuthor.Name,
+                        hiddenAuthor.NormalizedName,
+                        DateCreated = FormatDate(hiddenAuthor.DateCreated)
+                    });
+            }
+        }
+
+        public void DeleteHiddenAuthor(string id)
+        {
+            using (var connection = OpenConnection())
+            {
+                connection.Execute(
+                    "DELETE FROM HiddenAuthors WHERE Id = @Id",
                     new { Id = id });
             }
         }
@@ -432,6 +485,18 @@ namespace BlogReader.Data
             };
         }
 
+        private static HiddenAuthor MapHiddenAuthor(HiddenAuthorRow row)
+        {
+            return new HiddenAuthor
+            {
+                Id = row.Id,
+                SourceId = row.SourceId ?? string.Empty,
+                Name = row.Name ?? string.Empty,
+                NormalizedName = row.NormalizedName ?? string.Empty,
+                DateCreated = ParseDate(row.DateCreated)
+            };
+        }
+
         private static Notification MapNotification(NotificationRow row)
         {
             return new Notification
@@ -593,7 +658,18 @@ CREATE TABLE IF NOT EXISTS Notifications (
     DateModified TEXT
 );
 
-CREATE INDEX IF NOT EXISTS IX_Notifications_DateCreated ON Notifications(DateCreated);";
+CREATE INDEX IF NOT EXISTS IX_Notifications_DateCreated ON Notifications(DateCreated);
+
+CREATE TABLE IF NOT EXISTS HiddenAuthors (
+    Id TEXT PRIMARY KEY,
+    SourceId TEXT NOT NULL,
+    Name TEXT NOT NULL,
+    NormalizedName TEXT NOT NULL,
+    DateCreated TEXT
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS UX_HiddenAuthors_SourceId_NormalizedName
+    ON HiddenAuthors(SourceId, NormalizedName);";
 
         private sealed class BlogPostItemRow
         {
@@ -642,6 +718,15 @@ CREATE INDEX IF NOT EXISTS IX_Notifications_DateCreated ON Notifications(DateCre
             public string? ItemImageTag { get; set; }
             public string? DateCreated { get; set; }
             public string? DateModified { get; set; }
+        }
+
+        private sealed class HiddenAuthorRow
+        {
+            public string Id { get; set; } = string.Empty;
+            public string? SourceId { get; set; }
+            public string? Name { get; set; }
+            public string? NormalizedName { get; set; }
+            public string? DateCreated { get; set; }
         }
 
         private sealed class NotificationRow

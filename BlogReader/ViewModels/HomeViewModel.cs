@@ -95,6 +95,7 @@ namespace BlogReader.ViewModels
         public BaseCommand ToggleIsExpandedCommand { get; }
         public BaseCommand IncreaseNumberOfItemsShownCommand { get; }
         public BaseCommand OpenBlogPostItemLinkCommand { get; }
+        public BaseCommand HideAuthorCommand { get; }
 
         public HomeViewModel(BlogPostItemsStore blogPostItemsStore, NotificationsStore notificationsStore)
         {
@@ -106,16 +107,19 @@ namespace BlogReader.ViewModels
             ToggleIsExpandedCommand = new ToggleIsExpandedCommand(this);
             IncreaseNumberOfItemsShownCommand = new IncreaseNumberOfItemsShownCommand(this);
             OpenBlogPostItemLinkCommand = new OpenBlogPostItemLinkCommand();
+            HideAuthorCommand = new HideAuthorCommand(_blogPostItemsStore, _notificationsStore);
 
             SelectedBlogPostItemDataContext = new BlogPostItemPreviewViewModel();
 
             LoadBlogPostItems();
             _blogPostItemsStore.BlogPostItemsChanged += OnBlogPostItemsChanged;
+            _blogPostItemsStore.HiddenAuthorsChanged += OnHiddenAuthorsChanged;
         }
 
         public override void Dispose()
         {
             _blogPostItemsStore.BlogPostItemsChanged -= OnBlogPostItemsChanged;
+            _blogPostItemsStore.HiddenAuthorsChanged -= OnHiddenAuthorsChanged;
             AppData.App.MainWindow.Title = "Blog Reader";
             base.Dispose();
         }
@@ -159,7 +163,9 @@ namespace BlogReader.ViewModels
             try
             {
                 _allBlogPostItems.Clear();
-                foreach (BlogPostItem model in _blogPostItemsStore.GetAllBlogPostItems().OrderByDescending(b => b.Date))
+                foreach (BlogPostItem model in _blogPostItemsStore.GetAllBlogPostItems()
+                    .Where(item => _blogPostItemsStore.IsAuthorHidden(item.SourceId, item.Author) == false)
+                    .OrderByDescending(b => b.Date))
                 {
                     _allBlogPostItems.Add(BlogPostItem.CreateNewCopy(model));
                 }
@@ -180,6 +186,18 @@ namespace BlogReader.ViewModels
 
         private void OnBlogPostItemsChanged(object sender, EventArgs args)
         {
+            LoadBlogPostItems();
+        }
+
+        private void OnHiddenAuthorsChanged(object sender, EventArgs args)
+        {
+            var selected = SelectedBlogPostItemDataContext?.BlogPostItem;
+            if (selected != null && _blogPostItemsStore.IsAuthorHidden(selected.SourceId, selected.Author))
+            {
+                SelectedBlogPostItemDataContext.BlogPostItem = null;
+                AppData.App.MainWindow.Title = "Blog Reader";
+            }
+
             LoadBlogPostItems();
         }
     }
