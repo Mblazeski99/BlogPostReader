@@ -11,16 +11,22 @@ namespace BlogReader.ViewModels
     {
         private readonly BlogPostItemsStore _blogPostItemsStore;
         private readonly ObservableCollection<HiddenAuthor> _hiddenAuthors = new ObservableCollection<HiddenAuthor>();
+        private readonly ObservableCollection<FavoriteAuthor> _favoriteAuthors = new ObservableCollection<FavoriteAuthor>();
 
         public ObservableCollection<HiddenAuthor> HiddenAuthors => _hiddenAuthors;
+        public ObservableCollection<FavoriteAuthor> FavoriteAuthors => _favoriteAuthors;
         public bool HasHiddenAuthors => _hiddenAuthors.Any();
+        public bool HasFavoriteAuthors => _favoriteAuthors.Any();
         public BaseCommand UnhideAuthorCommand { get; }
+        public BaseCommand UnfavoriteAuthorCommand { get; }
 
         public SettingsViewModel(BlogPostItemsStore blogPostItemsStore, NotificationsStore notificationsStore)
         {
             _blogPostItemsStore = blogPostItemsStore;
             UnhideAuthorCommand = new UnhideAuthorCommand(this, blogPostItemsStore, notificationsStore);
+            UnfavoriteAuthorCommand = new UnfavoriteAuthorCommand(this, blogPostItemsStore, notificationsStore);
             LoadHiddenAuthors();
+            LoadFavoriteAuthors();
         }
 
         public void LoadHiddenAuthors()
@@ -32,6 +38,17 @@ namespace BlogReader.ViewModels
             }
 
             OnPropertyChanged(nameof(HasHiddenAuthors));
+        }
+
+        public void LoadFavoriteAuthors()
+        {
+            _favoriteAuthors.Clear();
+            foreach (FavoriteAuthor favoriteAuthor in _blogPostItemsStore.GetAllFavoriteAuthors())
+            {
+                _favoriteAuthors.Add(favoriteAuthor);
+            }
+
+            OnPropertyChanged(nameof(HasFavoriteAuthors));
         }
     }
 }

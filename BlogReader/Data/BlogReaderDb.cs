@@ -119,6 +119,10 @@ namespace BlogReader.Data
                     new { Id = id },
                     transaction);
                 connection.Execute(
+                    "DELETE FROM FavoriteAuthors WHERE SourceId = @Id",
+                    new { Id = id },
+                    transaction);
+                connection.Execute(
                     "DELETE FROM BlogPostItemSources WHERE Id = @Id",
                     new { Id = id },
                     transaction);
@@ -169,6 +173,75 @@ namespace BlogReader.Data
                 connection.Execute(
                     "DELETE FROM HiddenAuthors WHERE Id = @Id",
                     new { Id = id });
+            }
+        }
+
+        public List<FavoriteAuthor> GetAllFavoriteAuthors()
+        {
+            try
+            {
+                using (var connection = OpenConnection())
+                {
+                    return connection.Query<FavoriteAuthorRow>(
+                        @"SELECT Id, SourceId, Name, NormalizedName, DateCreated
+                      FROM FavoriteAuthors")
+                        .Select(MapFavoriteAuthor)
+                        .ToList();
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Information("GetAllFavoriteAuthors Failed!", ex);
+            }
+
+            return new List<FavoriteAuthor>();
+        }
+
+        public void InsertFavoriteAuthor(FavoriteAuthor favoriteAuthor)
+        {
+            try
+            {
+                if (favoriteAuthor == null)
+                {
+                    return;
+                }
+
+                using (var connection = OpenConnection())
+                {
+                    connection.Execute(
+                        @"INSERT INTO FavoriteAuthors (Id, SourceId, Name, NormalizedName, DateCreated)
+                          VALUES (@Id, @SourceId, @Name, @NormalizedName, @DateCreated)
+                          ON CONFLICT(SourceId, NormalizedName) DO NOTHING",
+                        new
+                        {
+                            favoriteAuthor.Id,
+                            favoriteAuthor.SourceId,
+                            favoriteAuthor.Name,
+                            favoriteAuthor.NormalizedName,
+                            DateCreated = FormatDate(favoriteAuthor.DateCreated)
+                        });
+                }
+            }
+            catch (Exception ex) 
+            {
+                Log.Information("InsertFavoriteAuthor Failed!", ex);
+            }
+        }
+
+        public void DeleteFavoriteAuthor(string id)
+        {
+            try
+            {
+                using (var connection = OpenConnection())
+                {
+                    connection.Execute(
+                        "DELETE FROM FavoriteAuthors WHERE Id = @Id",
+                        new { Id = id });
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Information("DeleteFavoriteAuthor Failed!", ex);
             }
         }
 
@@ -485,6 +558,18 @@ namespace BlogReader.Data
             };
         }
 
+        private static FavoriteAuthor MapFavoriteAuthor(FavoriteAuthorRow row)
+        {
+            return new FavoriteAuthor
+            {
+                Id = row.Id,
+                SourceId = row.SourceId ?? string.Empty,
+                Name = row.Name ?? string.Empty,
+                NormalizedName = row.NormalizedName ?? string.Empty,
+                DateCreated = ParseDate(row.DateCreated)
+            };
+        }
+
         private static HiddenAuthor MapHiddenAuthor(HiddenAuthorRow row)
         {
             return new HiddenAuthor
@@ -669,7 +754,18 @@ CREATE TABLE IF NOT EXISTS HiddenAuthors (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS UX_HiddenAuthors_SourceId_NormalizedName
-    ON HiddenAuthors(SourceId, NormalizedName);";
+    ON HiddenAuthors(SourceId, NormalizedName);
+
+CREATE TABLE IF NOT EXISTS FavoriteAuthors (
+    Id TEXT PRIMARY KEY,
+    SourceId TEXT NOT NULL,
+    Name TEXT NOT NULL,
+    NormalizedName TEXT NOT NULL,
+    DateCreated TEXT
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS UX_FavoriteAuthors_SourceId_NormalizedName
+    ON FavoriteAuthors(SourceId, NormalizedName);";
 
         private sealed class BlogPostItemRow
         {
@@ -718,6 +814,15 @@ CREATE UNIQUE INDEX IF NOT EXISTS UX_HiddenAuthors_SourceId_NormalizedName
             public string? ItemImageTag { get; set; }
             public string? DateCreated { get; set; }
             public string? DateModified { get; set; }
+        }
+
+        private sealed class FavoriteAuthorRow
+        {
+            public string Id { get; set; } = string.Empty;
+            public string? SourceId { get; set; }
+            public string? Name { get; set; }
+            public string? NormalizedName { get; set; }
+            public string? DateCreated { get; set; }
         }
 
         private sealed class HiddenAuthorRow

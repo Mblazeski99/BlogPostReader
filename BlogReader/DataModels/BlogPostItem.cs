@@ -16,6 +16,7 @@ namespace BlogReader.DataModels
         private string _sourceId;
         private string _sourceName;
         private string _author;
+        private bool _isFavoriteAuthor;
         private bool _markedAsWatchLater;
         private bool _isVisited;
         private bool _markedAsIrrelevant;
@@ -109,6 +110,16 @@ namespace BlogReader.DataModels
             {
                 _author = value;
                 OnPropertyChanged(nameof(Author));
+            }
+        }
+
+        public bool IsFavoriteAuthor
+        {
+            get { return _isFavoriteAuthor; }
+            set
+            {
+                _isFavoriteAuthor = value;
+                OnPropertyChanged(nameof(IsFavoriteAuthor));
             }
         }
 

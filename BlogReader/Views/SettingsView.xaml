@@ -90,6 +90,74 @@
 
                 </ItemsControl>
 
+                <TextBlock Text="Favorite authors"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           Margin="0 28 0 0" />
+
+                <TextBlock Text="Posts from these authors are marked with a star."
+                           Foreground="{StaticResource TextMutedBrush}"
+                           TextWrapping="Wrap"
+                           Margin="0 6 0 16" />
+
+                <TextBlock Text="No favorite authors."
+                           Foreground="{StaticResource TextMutedBrush}"
+                           Visibility="{Binding HasFavoriteAuthors, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+
+                <ItemsControl ItemsSource="{Binding FavoriteAuthors}">
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border Background="{StaticResource SecondaryBackgroundColorBrush}"
+                                    BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    Padding="16"
+                                    Margin="0 0 0 10">
+
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel VerticalAlignment="Center">
+
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontSize="16"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap" />
+
+                                        <TextBlock Text="{Binding SourceName}"
+                                                   Foreground="{StaticResource TextMutedBrush}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0 4 0 0" />
+
+                                        <TextBlock Text="{Binding DateCreated, Mode=OneWay, StringFormat={StaticResource PrimaryDateFormatString}}"
+                                                   Foreground="{StaticResource TextMutedBrush}"
+                                                   Margin="0 4 0 0" />
+
+                                    </StackPanel>
+
+                                    <Button Grid.Column="1"
+                                            Content="Unfavorite"
+                                            VerticalAlignment="Center"
+                                            Margin="16 0 0 0"
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            Command="{Binding DataContext.UnfavoriteAuthorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding Id}" />
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+
+                </ItemsControl>
+
             </StackPanel>
 
         </ScrollViewer>

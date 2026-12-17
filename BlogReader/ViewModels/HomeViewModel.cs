@@ -96,6 +96,7 @@ namespace BlogReader.ViewModels
         public BaseCommand IncreaseNumberOfItemsShownCommand { get; }
         public BaseCommand OpenBlogPostItemLinkCommand { get; }
         public BaseCommand HideAuthorCommand { get; }
+        public BaseCommand FavoriteAuthorCommand { get; }
 
         public HomeViewModel(BlogPostItemsStore blogPostItemsStore, NotificationsStore notificationsStore)
         {
@@ -108,18 +109,21 @@ namespace BlogReader.ViewModels
             IncreaseNumberOfItemsShownCommand = new IncreaseNumberOfItemsShownCommand(this);
             OpenBlogPostItemLinkCommand = new OpenBlogPostItemLinkCommand();
             HideAuthorCommand = new HideAuthorCommand(_blogPostItemsStore, _notificationsStore);
+            FavoriteAuthorCommand = new FavoriteAuthorCommand(_blogPostItemsStore, _notificationsStore);
 
             SelectedBlogPostItemDataContext = new BlogPostItemPreviewViewModel();
 
             LoadBlogPostItems();
             _blogPostItemsStore.BlogPostItemsChanged += OnBlogPostItemsChanged;
             _blogPostItemsStore.HiddenAuthorsChanged += OnHiddenAuthorsChanged;
+            _blogPostItemsStore.FavoriteAuthorsChanged += OnFavoriteAuthorsChanged;
         }
 
         public override void Dispose()
         {
             _blogPostItemsStore.BlogPostItemsChanged -= OnBlogPostItemsChanged;
             _blogPostItemsStore.HiddenAuthorsChanged -= OnHiddenAuthorsChanged;
+            _blogPostItemsStore.FavoriteAuthorsChanged -= OnFavoriteAuthorsChanged;
             AppData.App.MainWindow.Title = "Blog Reader";
             base.Dispose();
         }
@@ -167,7 +171,9 @@ namespace BlogReader.ViewModels
                     .Where(item => _blogPostItemsStore.IsAuthorHidden(item.SourceId, item.Author) == false)
                     .OrderByDescending(b => b.Date))
                 {
-                    _allBlogPostItems.Add(BlogPostItem.CreateNewCopy(model));
+                    var copy = BlogPostItem.CreateNewCopy(model);
+                    copy.IsFavoriteAuthor = _blogPostItemsStore.IsAuthorFavorite(model.SourceId, model.Author);
+                    _allBlogPostItems.Add(copy);
                 }
 
                 SetItemsToShow(rebuild: true);
@@ -198,6 +204,11 @@ namespace BlogReader.ViewModels
                 AppData.App.MainWindow.Title = "Blog Reader";
             }
 
+            LoadBlogPostItems();
+        }
+
+        private void OnFavoriteAuthorsChanged(object sender, EventArgs args)
+        {
             LoadBlogPostItems();
         }
     }

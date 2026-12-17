@@ -22,11 +22,13 @@ namespace BlogReader.Stores
         private readonly ObservableCollection<BlogPostItem> _blogPostItems = new ObservableCollection<BlogPostItem>();
         private readonly ObservableCollection<RssContentModel> _rssContentModels = new ObservableCollection<RssContentModel>();
         private readonly ObservableCollection<HiddenAuthor> _hiddenAuthors = new ObservableCollection<HiddenAuthor>();
+        private readonly ObservableCollection<FavoriteAuthor> _favoriteAuthors = new ObservableCollection<FavoriteAuthor>();
 
         public event EventHandler BlogPostItemSourcesChanged;
         public event EventHandler BlogPostItemsChanged;
         public event EventHandler RssContentModelsChanged;
         public event EventHandler HiddenAuthorsChanged;
+        public event EventHandler FavoriteAuthorsChanged;
         public event EventHandler OnException;
 
         public BlogPostItemsStore(BlogReaderDb database) : base()
@@ -55,6 +57,12 @@ namespace BlogReader.Stores
                 {
                     hiddenAuthor.SourceName = GetSourceName(hiddenAuthor.SourceId);
                     _hiddenAuthors.Add(hiddenAuthor);
+                }
+
+                foreach (var favoriteAuthor in _database.GetAllFavoriteAuthors())
+                {
+                    favoriteAuthor.SourceName = GetSourceName(favoriteAuthor.SourceId);
+                    _favoriteAuthors.Add(favoriteAuthor);
                 }
 
                 FetchAllBlogPostSourceData();
@@ -188,6 +196,7 @@ namespace BlogReader.Stores
 
             _database.DeleteBlogPostItemSource(sourceId);
             RemoveHiddenAuthorsForSource(sourceId);
+            RemoveFavoriteAuthorsForSource(sourceId);
             File.Delete(itemSourceToRemove.ImagePath);
         }
         #endregion
@@ -306,6 +315,8 @@ namespace BlogReader.Stores
                 DateCreated = DateTime.Now
             };
 
+            RemoveFavoriteAuthor(sourceId, author, raiseEvent: false);
+
             _database.InsertHiddenAuthor(hiddenAuthor);
             _hiddenAuthors.Add(hiddenAuthor);
             HiddenAuthorsChanged?.Invoke(_hiddenAuthors, EventArgs.Empty);
@@ -322,6 +333,76 @@ namespace BlogReader.Stores
             _database.DeleteHiddenAuthor(id);
             _hiddenAuthors.Remove(hiddenAuthor);
             HiddenAuthorsChanged?.Invoke(hiddenAuthor, EventArgs.Empty);
+        }
+        #endregion
+
+        #region Favorite Authors
+        public bool IsAuthorFavorite(string sourceId, string author)
+        {
+            string normalizedName = AuthorName.Normalize(author);
+            if (string.IsNullOrEmpty(sourceId) || string.IsNullOrEmpty(normalizedName))
+            {
+                return false;
+            }
+
+            return _favoriteAuthors.Any(favoriteAuthor =>
+                favoriteAuthor.SourceId == sourceId
+                && favoriteAuthor.NormalizedName == normalizedName);
+        }
+
+        public ObservableCollection<FavoriteAuthor> GetAllFavoriteAuthors()
+        {
+            foreach (var favoriteAuthor in _favoriteAuthors)
+            {
+                favoriteAuthor.SourceName = GetSourceName(favoriteAuthor.SourceId);
+            }
+
+            return _favoriteAuthors
+                .OrderBy(favoriteAuthor => favoriteAuthor.Name)
+                .ThenBy(favoriteAuthor => favoriteAuthor.SourceName)
+                .ToObservableCollection();
+        }
+
+        public void ToggleFavoriteAuthor(string sourceId, string author)
+        {
+            if (IsAuthorFavorite(sourceId, author))
+            {
+                RemoveFavoriteAuthor(sourceId, author, raiseEvent: true);
+                return;
+            }
+
+            string name = AuthorName.Collapse(author);
+            string normalizedName = AuthorName.Normalize(author);
+            if (string.IsNullOrEmpty(sourceId) || string.IsNullOrEmpty(normalizedName))
+            {
+                return;
+            }
+
+            var favoriteAuthor = new FavoriteAuthor
+            {
+                SourceId = sourceId,
+                Name = name,
+                NormalizedName = normalizedName,
+                SourceName = GetSourceName(sourceId),
+                DateCreated = DateTime.Now
+            };
+
+            _database.InsertFavoriteAuthor(favoriteAuthor);
+            _favoriteAuthors.Add(favoriteAuthor);
+            FavoriteAuthorsChanged?.Invoke(favoriteAuthor, EventArgs.Empty);
+        }
+
+        public void UnfavoriteAuthor(string id)
+        {
+            var favoriteAuthor = _favoriteAuthors.SingleOrDefault(item => item.Id == id);
+            if (favoriteAuthor == null)
+            {
+                return;
+            }
+
+            _database.DeleteFavoriteAuthor(id);
+            _favoriteAuthors.Remove(favoriteAuthor);
+            FavoriteAuthorsChanged?.Invoke(favoriteAuthor, EventArgs.Empty);
         }
         #endregion
 
@@ -350,6 +431,43 @@ namespace BlogReader.Stores
             }
 
             HiddenAuthorsChanged?.Invoke(sourceId, EventArgs.Empty);
+        }
+
+        private void RemoveFavoriteAuthor(string sourceId, string author, bool raiseEvent)
+        {
+            string normalizedName = AuthorName.Normalize(author);
+            var favoriteAuthor = _favoriteAuthors.SingleOrDefault(item =>
+                item.SourceId == sourceId
+                && item.NormalizedName == normalizedName);
+
+            if (favoriteAuthor == null)
+            {
+                return;
+            }
+
+            _database.DeleteFavoriteAuthor(favoriteAuthor.Id);
+            _favoriteAuthors.Remove(favoriteAuthor);
+
+            if (raiseEvent)
+            {
+                FavoriteAuthorsChanged?.Invoke(favoriteAuthor, EventArgs.Empty);
+            }
+        }
+
+        private void RemoveFavoriteAuthorsForSource(string sourceId)
+        {
+            var favoriteAuthors = _favoriteAuthors.Where(favoriteAuthor => favoriteAuthor.SourceId == sourceId).ToList();
+            if (favoriteAuthors.Count == 0)
+            {
+                return;
+            }
+
+            foreach (var favoriteAuthor in favoriteAuthors)
+            {
+                _favoriteAuthors.Remove(favoriteAuthor);
+            }
+
+            FavoriteAuthorsChanged?.Invoke(sourceId, EventArgs.Empty);
         }
 
         private void LoadSourceImage(BlogPostItemSource sourceItem)
